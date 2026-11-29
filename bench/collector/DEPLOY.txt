@@ -1,0 +1,128 @@
+Deploying the collector
+=======================
+
+What this is: one Worker that accepts a JSON submission and stores it in Workers KV.
+It can write a key and nothing else - no read path, no listing, no deletion. Friends
+get a URL and a shared token; the repository stays private and nobody needs an account.
+
+Why KV and not R2: R2 needs a payment method on file even for the free tier, KV does
+not. A submission is about 40 KB and we expect tens of them, so KV's free 1 GB is far
+more than enough. If you already have R2 enabled and prefer it, collector/worker-r2
+variant is a two-line change: swap env.SUBMISSIONS.put for env.BUCKET.put.
+
+
+0. What you need
+----------------
+   A Cloudflare account (free). Node 18+ for wrangler. About ten minutes.
+
+
+1. Install and log in
+---------------------
+   npm install -g wrangler
+   wrangler login
+
+wrangler opens a browser and asks to authorise. Nothing else is needed on the machine.
+
+
+2. Create the KV namespace
+--------------------------
+   cd bench/collector
+   wrangler kv namespace create SUBMISSIONS
+
+It prints something like:
+
+   [[kv_namespaces]]
+   binding = "SUBMISSIONS"
+   id = "0f2c9a1b4d6e47f8a3c5b7d9e1f20344"
+
+Paste that id into wrangler.toml, replacing PASTE_THE_NAMESPACE_ID_HERE.
+
+
+3. Set the upload token
+-----------------------
+   printf '%s' "$(openssl rand -hex 32)" | wrangler secret put UPLOAD_TOKEN
+
+Copy the token from the terminal before you press enter, or generate it separately
+first and keep it somewhere safe:
+
+   openssl rand -hex 32            # print it, copy it
+   wrangler secret put UPLOAD_TOKEN  # paste it, press enter
+
+The token is a bearer token: anyone who has it can upload, and nothing more. To
+revoke, run the secret command again with a new value and tell your friends.
+
+
+4. Deploy
+---------
+   wrangler deploy
+
+The output ends with the URL:
+
+   https://arch-bench-collector.<your-subdomain>.workers.dev
+
+The endpoint is that URL plus /submit.
+
+
+5. Test it before telling anyone
+--------------------------------
+   TOKEN=<the token>
+   URL=https://arch-bench-collector.<your-subdomain>.workers.dev/submit
+
+   # a wrong token must be refused
+   curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$URL" \
+       -H 'Authorization: Bearer wrong' --data '{}'          # expect 401
+
+   # a real submission must be accepted; run this from bench/
+   ./scripts/run_all.sh
+   ./scripts/submit.sh --via http --url "$URL" --token "$TOKEN"   # expect HTTP 200
+
+The second one is the whole loop: one command on the friend's side, one key in your
+namespace.
+
+
+6. Getting the results out
+--------------------------
+   wrangler kv key list --namespace-id <the id from step 2>
+
+   for k in $(... the keys you want ...); do
+       wrangler kv key get "$k" --namespace-id <id> > submissions/$(basename "$k")
+   done
+
+   ./scripts/collect.sh submissions/*.json
+
+collect.sh files each one as results/<host>_<timestamp>/ and refuses what it cannot
+judge: no passport, no arch/os, no control probe, or a different code hash (that last
+one is filed aside as _othercode and never mixed into the tables).
+
+
+7. What to tell your friends
+----------------------------
+Point them at FRIENDS.txt, which has the three paths (Linux/WSL2, macOS, no compiler),
+and give them:
+
+   URL:   https://arch-bench-collector.<your-subdomain>.workers.dev/submit
+   token: <the one from step 3>
+   repo:  <the clone address you gave them>
+
+They run one command:
+
+   ./scripts/submit.sh --via http --url <URL> --token <token>
+
+
+Troubleshooting
+---------------
+  401 on a correct token        the secret may hold a trailing newline: re-run
+                                `printf '%s' "$TOKEN" | wrangler secret put UPLOAD_TOKEN`
+  404                           the path must be /submit, exactly
+  413                           the body is over 512 KB; a real submission is ~40 KB
+  nothing in the namespace      check `wrangler kv key list` with the same --namespace-id
+                                that is in wrangler.toml; a deploy with a typo'd id
+                                creates a namespace nobody is listing
+  "code_sha256 differs"         the friend built a different checkout; ask them to pull
+                                and re-run rather than editing the tables
+
+
+Cost
+----
+The free plan covers 100k requests a day and 1 GB of KV storage. A hundred submissions
+is about 4 MB, so this stays inside the free tier by three orders of magnitude.

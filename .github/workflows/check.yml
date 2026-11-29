@@ -1,0 +1,72 @@
+name: check
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: gates (offline, hermetic)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential gcc-aarch64-linux-gnu \
+            gcc-powerpc64-linux-gnu binutils-multiarch
+      - name: make check
+        run: make check
+      - name: the reported rows still come out of the captures
+        run: python3 tools/report.py --spread
+
+  smoke:
+    name: the bench builds and produces a capture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential
+      - name: run one block
+        run: |
+          set -e
+          OUT=capture.csv sh core/run.sh BLOCKS=form_latency
+          test -s capture.csv || { echo "no capture written"; exit 1; }
+          grep -q '^# core_sha256=[0-9a-f]\{64\}' capture.csv || { echo "passport has no core hash"; exit 1; }
+          grep -q '^form_latency,' capture.csv || { echo "the block produced no row"; exit 1; }
+          echo "capture passport:"
+          grep -E '^# (hostname|arch|compiler|core_sha256)=' capture.csv
+          echo "rows:"
+          grep -c '^form_latency,' capture.csv
+      - name: a capture from another build is refused
+        run: |
+          set -e
+          sh tools/check_captures.sh
+          cp capture.csv bench/captures/zz_forged_refbench.csv
+          sed -i 's/^# core_sha256=./# core_sha256=f/' bench/captures/zz_forged_refbench.csv
+          if sh tools/check_captures.sh; then
+            echo "a capture with a forged hash was accepted"; exit 1
+          fi
+          echo "forged capture refused, as it must be"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-capture
+          path: capture.csv
+          if-no-files-found: error
+
+  citation:
+    name: CITATION.cff is valid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: citation-file-format/cffconvert-github-action@2.0.0
+        with:
+          args: "--validate"

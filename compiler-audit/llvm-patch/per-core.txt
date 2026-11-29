@@ -1,0 +1,9 @@
+core            umulh  umull  gap  llc decides rule
+cortex-a72          6      4    2  pre-shift  pre-shift
+cortex-a57          6      3    3  pre-shift  pre-shift
+cortex-a76          5      2    3  pre-shift  pre-shift
+neoverse-n1         5      2    3  pre-shift  pre-shift
+cortex-a53          3      3    0  widened    widened
+cortex-a55          3      3    0  widened    widened
+cortex-x1           3      2    1  widened    widened
+neoverse-v2         3      2    1  widened    widened

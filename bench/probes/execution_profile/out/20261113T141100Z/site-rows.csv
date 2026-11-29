@@ -1,0 +1,22 @@
+C,busybox-O0,processes,539
+R,busybox-O0,5b045e,div64,1,34272
+R,busybox-O0,5b04a0,div64,1,34272
+R,busybox-O0,5b05bb,div64,1,25134
+R,busybox-O0,594a7f,div64,1,9138
+R,busybox-O0,480512,div64,0,529
+R,busybox-O0,4805f4,div64,0,529
+R,busybox-O0,48062c,div64,0,529
+R,busybox-O0,480664,div64,0,529
+R,busybox-O0,4b5199,idiv64,0,529
+R,busybox-O0,4b5fc1,div64,0,529
+R,busybox-O0,4b712d,div64,0,529
+R,busybox-O0,4eb0f6,div64,0,529
+R,busybox-O0,470b36,div64,0,528
+R,busybox-O0,60db1c,div32,0,51
+R,busybox-O0,60dd84,div32,0,37
+R,busybox-O0,631296,div64,1,28
+R,busybox-O0,63148d,div64,1,22
+R,busybox-O0,59f531,div64,1,7
+R,busybox-O0,59f204,div64,1,3
+S,busybox-O0,division_executions,107724,immediate_executions,102876,immediate_share,95.5,distinct_sites_executed,19,of_sites,243,top5_share,95.9
+# top 8: div64@5b045e:34272, div64@5b04a0:34272, div64@5b05bb:25134, div64@594a7f:9138, div64@480512:529, div64@4805f4:529, div64@48062c:529, div64@480664:529

@@ -1,0 +1,228 @@
+# hostname=ubuntu
+# cpu_brand=Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz
+# arch=x86_64
+# load_at_start=1.17 0.91 0.40
+# compiler=
+# compile_flags=-O2 -std=gnu11 -mtune=generic
+# divider_event=none
+# divider_count_event=none
+# alt_instrument=carried by the prebuilt binary
+# core_sha256=dca22c1a027fd3b55d52a1c892630e7cbe925be555f579f47c3232bba19343e6
+# machine_prep=perf_paranoid:1,core:0,cpus:8,online:7,smt:cpu4=offline,gov:performance,no_turbo:1,epp:performance,pinned:0,freq_idle:2500MHz,freq_load:2500MHz,hold:0.04%,hold_verdict:held,package_c:56,throttle:none,prochot:n/a,power_limit:n/a,hold_settle:100ms
+# started=2026-11-16T12:10:35Z
+# refbench: constants derived by gm.py, forms proved over all 2^32 dividends
+# arch=x86-64
+# cpu_brand=Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz
+# pinned=cpu0
+# pmu=cycles (PERF_COUNT_HW_CPU_CYCLES, this process only)
+# core_sha256=dca22c1a027fd3b55d52a1c892630e7cbe925be555f579f47c3232bba19343e6
+# time_base_first_sample=1.0067
+# control_chain=1.0030 cycles per iteration of the add chain
+# unit=1.0000 (cycles: the counter counts them)
+block,label,param,cycles,cycleadd_only,note
+# clock settle: 2500.0 MHz after 300 ms (settled)
+quotient_width,quot_width,0,0.0000,23.0007,zero quotient: dividend below the divisor
+quotient_width,quot_width,2,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,4,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,6,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,8,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,10,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,12,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,14,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,16,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,18,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,20,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,22,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,24,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,26,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,28,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,30,overflow,,x/d != q, cell excluded
+divisor_width,div_width,3,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,7,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,8,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,15,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,16,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,31,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,63,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,255,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,1023,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,4095,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,30,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,4,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,8,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,12,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,16,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,20,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,24,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,28,undecided,,the two margins disagree by more than 0.10
+form_latency,divider,200000,25.0076,1.0006,raw minus add chain
+form_latency,listing2_magic_in_memory,200000,8.0974,1.0006,raw minus add chain
+form_latency,listing2_magic_inline,200000,8.0253,1.0006,raw minus add chain
+form_latency,mitsunari2026_listing5,200000,4.9998,1.0006,raw minus add chain
+form_latency,li1985,200000,9.9998,1.0006,raw minus add chain
+form_latency,add_control,200000,0.0001,1.0006,raw minus add chain
+compiler_choice,7,variable,25.0072,1.0008,the divisor is a variable, so the processor's divider runs
+compiler_choice,7,literal,8.0258,1.0008,the divisor is the literal 7, so the compiler decides
+compiler_choice,8,literal,0.9996,1.0008,a power of two: a shift if the compiler is awake
+# compiler_choice: literal/variable at 7 = 0.32 (below 1.00 means the compiler replaced the divider)
+hidden_add,div_plus_2add,200000,26.2878,,
+hidden_add,add_2add,200000,1.0007,,
+# clock block=hidden_add start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=57.0 end_c=57.0 verdict=steady attempt=1
+control_estimator,div+add,200000,26.3323,,
+control_estimator,add,200000,1.0011,,
+control_estimator,div+mul+add,200000,29.1315,,
+control_estimator,mul_by_1+add,200000,1.0008,,
+control_estimator,mul_by_d+add,200000,4.0004,,
+control_estimator,add_only_same_shape,200000,1.0008,,
+# clock block=control_estimator start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=57.0 end_c=57.0 verdict=steady attempt=1
+# alt=x86-perf:0x0 unavailable: this part (family 0x6 model 0xa5) has no divider-active event in the table
+# alt=x86-perf:0x0 unavailable: this part (family 0x6 model 0xa5) has no divider-active event in the table
+two_outputs,d32,quotient,large,25.2710,1.0000,settled=7340032 quotient=1048576
+two_outputs,d32,remainder,large,26.1434,1.0000,settled=7340032 quotient=1048576
+two_outputs,d32,add,large,1.0000,1.0000,control
+two_outputs,d32,quotient-control,large,28.3217,1.0000,division then the remainder's second instruction on the quotient
+two_outputs,d64,quotient,large,33.5729,1.0003,settled=7340032 quotient=1048576
+two_outputs,d64,remainder,large,32.7281,1.0003,settled=7340032 quotient=1048576
+two_outputs,d64,add,large,1.0003,1.0003,control
+two_outputs,d64,quotient-control,large,37.2133,1.0003,division then the remainder's second instruction on the quotient
+two_outputs,d32,quotient,small,25.2747,1.0000,settled=7 quotient=1
+two_outputs,d32,remainder,small,26.1495,1.0000,settled=7 quotient=1
+two_outputs,d32,add,small,1.0000,1.0000,control
+two_outputs,d32,quotient-control,small,28.2965,1.0000,division then the remainder's second instruction on the quotient
+two_outputs,d64,quotient,small,33.5706,1.0014,settled=7 quotient=1
+two_outputs,d64,remainder,small,32.7291,1.0014,settled=7 quotient=1
+two_outputs,d64,add,small,1.0014,1.0014,control
+two_outputs,d64,quotient-control,small,37.2096,1.0014,division then the remainder's second instruction on the quotient
+# clock block=two_outputs start_mhz=2500.0 end_mhz=2500.0 drift_pct=-0.00 start_c=57.0 end_c=57.0 verdict=steady attempt=1
+# form_throughput control: eight add chains cost 0.3125 cycles per operation
+form_throughput,divider,8,6.3754,0.3125,eight independent accumulators, minus add control = 6.0629, iters=40000
+form_throughput,listing2_magic_in_memory,8,2.7102,0.3125,eight independent accumulators, minus add control = 2.3977, iters=92000
+form_throughput,listing2_magic_inline,8,2.2190,0.3125,eight independent accumulators, minus add control = 1.9065, iters=112000
+form_throughput,mitsunari2026_listing5,8,2.0001,0.3125,eight independent accumulators, minus add control = 1.6876, iters=125000
+form_throughput,li1985,8,3.8128,0.3125,eight independent accumulators, minus add control = 3.5003, iters=66000
+# clock block=form_throughput start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=56.0 end_c=55.0 verdict=steady attempt=1
+# constant_divisor_survey variable divisor = 25.0077 cycles per division
+constant_divisor_survey,3,2,5.0023,0.2000,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,7,3,8.0259,0.3209,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,11,4,5.0022,0.2000,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,100,7,5.0022,0.2000,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,365,9,8.0262,0.3210,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,1000,10,5.0022,0.2000,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,4095,12,8.9998,0.3599,replaced by a multiply
+constant_divisor_survey,65537,17,5.9999,0.2399,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,1000003,20,8.0259,0.3209,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,2147483647,31,5.9998,0.2399,collapsed to a shift or folded; cheaper than any multiply form
+# clock block=constant_divisor_survey start_mhz=2500.0 end_mhz=2500.0 drift_pct=-0.00 start_c=55.0 end_c=56.0 verdict=steady attempt=1
+# value_leak controls: add chain narrow 2.2120, wide 2.2127 cycles per operation
+value_leak,divider,narrow,24.0785,1.0000,quotients up to 3 bits, the reference stream
+value_leak,divider,wide,24.1218,1.0018,quotients 24 to 28 bits
+value_leak,mulshift_inline,narrow,6.7885,1.0000,quotients up to 3 bits, the reference stream
+value_leak,mulshift_inline,wide,6.7900,1.0002,quotients 24 to 28 bits
+value_leak,divider,ratio,1.0018,,wide over narrow
+value_leak,mulshift_inline,ratio,1.0002,,wide over narrow
+# clock block=value_leak start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=58.0 end_c=56.0 verdict=steady attempt=1
+in_flight,1,1,26.1669,1.0017,iters=76000
+in_flight,2,2,13.3523,1.0009,iters=73000
+in_flight,3,3,8.9849,0.6672,iters=74000
+in_flight,4,4,7.0005,0.3757,iters=72000
+in_flight,6,6,6.8338,0.3338,iters=49000
+in_flight,8,8,6.8755,0.3130,iters=37000
+# in_flight plateau=6.8338
+# clock block=in_flight start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=57.0 end_c=56.0 verdict=steady attempt=1
+kernel_variants,fence+volatile+distinct,2,13.1271,0.0000,per division at n=2, iters=77000
+kernel_variants,fence+volatile+same,2,13.1291,0.0000,per division at n=2, iters=77000
+kernel_variants,fence+constant+same,2,13.0963,0.0000,per division at n=2, iters=77000
+kernel_variants,nofence+volatile+same,2,13.3059,0.0000,per division at n=2, iters=74000
+kernel_variants,nofence+constant+same,2,13.2278,0.0000,per division at n=2, iters=73000
+kernel_variants,nofence+constant+distinct,2,13.3855,0.0000,per division at n=2, iters=74000
+# clock block=kernel_variants start_mhz=2500.0 end_mhz=2500.0 drift_pct=-0.00 start_c=57.0 end_c=57.0 verdict=steady attempt=1
+chain_shape,q_lea,1,25.0915,1.0000,minus the add chain of the same shape
+chain_shape_trace,q_lea,4,104.2048,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,q_lea,8,208.5949,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,q_lea,16,417.3078,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape,q_movlea,1,25.0195,1.0000,minus the add chain of the same shape
+chain_shape_trace,q_movlea,4,104.2879,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,q_movlea,8,208.2952,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,q_movlea,16,416.5079,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape,r_lea,1,26.2066,1.0000,minus the add chain of the same shape
+chain_shape_trace,r_lea,4,108.8512,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,r_lea,8,217.6830,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,r_lea,16,435.3322,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape,r_movadd,1,26.0766,1.0000,minus the add chain of the same shape
+chain_shape_trace,r_movadd,4,108.6290,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,r_movadd,8,217.1755,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,r_movadd,16,433.5962,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape,r_movlea,1,26.0365,1.0000,minus the add chain of the same shape
+chain_shape_trace,r_movlea,4,108.1074,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,r_movlea,8,216.3208,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape_trace,r_movlea,16,432.5592,1.0000,per iteration at k steps, before the add chain is subtracted
+chain_shape,add,1,1.0000,1.0000,calibration
+# clock block=chain_shape start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=58.0 end_c=57.0 verdict=steady attempt=1
+two_destinations,multiply_one_destination,1,3.0004,0.0000,raw: this chain is one multiply per iteration, nothing subtracted
+two_destinations,multiply_two_destinations_low,1,4.0963,0.0000,raw: this chain is one multiply per iteration, nothing subtracted
+two_destinations,multiply_two_destinations_high,1,4.0812,0.0000,raw: this chain is one multiply per iteration, nothing subtracted
+two_destinations,multiply_one_destination_high_half,1,4.0808,0.0000,raw: this chain is one multiply per iteration, nothing subtracted
+two_destinations,add,1,1.0008,0.0000,calibration: the block's own add chain, measured the same way
+# clock block=two_destinations start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=57.0 end_c=56.0 verdict=steady attempt=1
+# isa_forms skipped: this ISA's own division forms are not enumerated for this target
+# in this file, so what one division costs per instruction has no cell here
+# clock block=isa_forms start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=56.0 end_c=57.0 verdict=steady attempt=1
+divisor_quotient_grid,3,1,32,25.2989,26.1873,28.2949,0.8883,1.0000,control=1.0000
+divisor_quotient_grid,3,2^8,32,25.2946,26.1595,28.2959,0.8649,1.0001,control=1.0001
+divisor_quotient_grid,3,2^16,32,25.2968,26.1390,28.2986,0.8422,1.0000,control=1.0000
+divisor_quotient_grid,3,2^24,32,25.2728,26.1972,28.2981,0.9244,1.0000,control=1.0000
+divisor_quotient_grid,3,2^30,32,25.2763,26.1984,28.2968,0.9221,1.0000,control=1.0000
+divisor_quotient_grid,7,1,32,25.2740,26.1392,28.2937,0.8652,1.0004,control=1.0004
+divisor_quotient_grid,7,2^8,32,25.2842,26.1690,28.2993,0.8848,1.0000,control=1.0000
+divisor_quotient_grid,7,2^16,32,25.2862,26.1978,28.2958,0.9115,1.0000,control=1.0000
+divisor_quotient_grid,7,2^24,32,25.3040,26.1829,28.2952,0.8790,1.0001,control=1.0001
+divisor_quotient_grid,7,2^30,64,33.5758,32.7256,37.2121,-0.8502,1.0000,control=1.0000
+divisor_quotient_grid,4095,1,32,25.3052,26.1925,28.3000,0.8872,1.0000,control=1.0000
+divisor_quotient_grid,4095,2^8,32,25.2892,26.1649,28.2973,0.8758,1.0000,control=1.0000
+divisor_quotient_grid,4095,2^16,32,25.2692,26.1407,28.2976,0.8715,1.0000,control=1.0000
+divisor_quotient_grid,4095,2^24,64,33.5727,32.7262,37.2173,-0.8465,1.0006,control=1.0006
+divisor_quotient_grid,4095,2^30,64,33.5739,32.7262,37.2128,-0.8477,1.0003,control=1.0003
+divisor_quotient_grid,65537,1,32,25.2828,26.1436,28.2959,0.8608,1.0003,control=1.0003
+divisor_quotient_grid,65537,2^8,32,25.3260,26.1892,28.2885,0.8632,0.9999,control=0.9999
+divisor_quotient_grid,65537,2^16,64,33.5721,32.7247,37.2117,-0.8474,1.0002,control=1.0002
+divisor_quotient_grid,65537,2^24,64,33.5697,32.7291,37.2119,-0.8406,1.0002,control=1.0002
+divisor_quotient_grid,65537,2^30,64,33.5741,32.7261,37.2173,-0.8480,1.0003,control=1.0003
+divisor_quotient_grid,4294967281,1,32,25.2737,26.1995,28.2948,0.9257,0.9999,control=0.9999
+divisor_quotient_grid,4294967281,2^8,64,33.5704,32.7250,37.2182,-0.8454,1.0002,control=1.0002
+divisor_quotient_grid,4294967281,2^16,64,33.5704,32.7250,37.2144,-0.8453,1.0003,control=1.0003
+divisor_quotient_grid,4294967281,2^24,64,33.5723,32.7283,37.2120,-0.8440,1.0003,control=1.0003
+divisor_quotient_grid,4294967281,2^30,64,33.5718,32.7249,37.2162,-0.8469,1.0002,control=1.0002
+# clock block=divisor_quotient_grid start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=57.0 end_c=58.0 verdict=steady attempt=1
+edges_64bit,divisor_value,d1,33.5712,30.7367,-2.8345,1.0002,d=1 q=1 X=1
+edges_64bit,divisor_value,d3,33.5736,32.7259,-0.8478,1.0003,d=3 q=1 X=3
+edges_64bit,divisor_value,d7,33.5711,32.7273,-0.8438,1.0002,d=7 q=1 X=7
+edges_64bit,divisor_value,d2p31,33.5735,32.7274,-0.8461,1.0002,d=2147483648 q=1 X=2147483648
+edges_64bit,divisor_value,d2p32m1,33.5739,32.7270,-0.8470,1.0003,d=4294967295 q=1 X=4294967295
+edges_64bit,divisor_value,d2p40,33.5706,32.7293,-0.8413,1.0003,d=1099511627776 q=1 X=1099511627776
+edges_64bit,divisor_value,d2p63,33.5739,32.7322,-0.8417,1.0003,d=9223372036854775808 q=1 X=9223372036854775808
+edges_64bit,quotient_value,q0,31.5843,30.7343,-0.8500,1.0003,d=7 q=0 X=0
+edges_64bit,quotient_value,q1,33.5708,32.7248,-0.8459,1.0003,d=7 q=1 X=7
+edges_64bit,quotient_value,q2,33.5709,32.7242,-0.8467,1.0003,d=7 q=2 X=14
+edges_64bit,quotient_value,q3,33.5728,32.7272,-0.8456,1.0003,d=7 q=3 X=21
+edges_64bit,quotient_value,q2p31,33.5764,32.7285,-0.8479,1.0003,d=7 q=2147483648 X=15032385536
+edges_64bit,quotient_value,q2p60,33.5726,32.7245,-0.8481,1.0008,d=7 q=1152921504606846976 X=8070450532247928832
+edges_64bit,remainder_div7,r0,33.5708,32.7271,-0.8437,1.0002,d=7 q=1048576 X=7340032
+edges_64bit,remainder_div7,r1,33.5710,32.7258,-0.8452,1.0003,d=7 q=1048576 X=7340033
+edges_64bit,remainder_div7,r3,33.5719,32.7264,-0.8454,0.9997,d=7 q=1048576 X=7340035
+edges_64bit,remainder_div7,r6,33.5716,32.7234,-0.8483,1.0003,d=7 q=1048576 X=7340038
+edges_64bit,remainder_wide_d,r0,33.5721,32.7237,-0.8484,1.0005,d=4294967295 q=1048576 X=4503599626321920
+edges_64bit,remainder_wide_d,r1,33.5741,32.7247,-0.8495,1.0003,d=4294967295 q=1048576 X=4503599626321921
+edges_64bit,remainder_wide_d,rmax,33.5749,32.7254,-0.8495,1.0003,d=4294967295 q=1048576 X=4503603921289214
+edges_64bit,widest_dividend,allones,33.5714,32.7252,-0.8462,1.0003,d=18446744073709551616 q=1 X=18446744073709551615
+# clock block=edges_64bit start_mhz=2500.0 end_mhz=2500.0 drift_pct=+0.00 start_c=58.0 end_c=57.0 verdict=steady attempt=1
+# divider_busy skipped: no --divider-event= given, so the divider cannot be counted
+instructions_per_chain,dependent_divu,8.0000,26.3060,x86-perf:instructions
+instructions_per_chain,dependent_add,4.0000,0.9173,x86-perf:instructions
+# divider_count skipped: no --divider-event= or --divider-count-event= given
+form_exactness,divider,7,0,0,exact
+form_exactness,listing2_magic_in_memory,7,0,0,exact
+form_exactness,listing2_magic_inline,7,0,0,exact
+form_exactness,mitsunari2026_listing5,7,0,0,exact
+form_exactness,li1985,7,3355443200,939524096,wrong
+# done
+# finished=2026-11-16T12:12:22Z

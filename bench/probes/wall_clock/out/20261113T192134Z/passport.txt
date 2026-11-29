@@ -1,0 +1,12 @@
+run_sha256,a717e632c830e9c20e7ca3ae87b1b002bd11090b23d1f4a3a469ec0d7dbf9d3b
+run_path,run.sh
+probe,wall_clock
+started,20261113T192134Z
+binary,busybox-generic
+binary_sha256,0e4be49f7d1d1b984190de7ade73efb5fdc2773f33dab9a055b645bcda0a6b81
+label,generic
+governor,performance
+pin,cpu0
+repeats,5
+host,aarch64
+counter,callgrind,valgrind-3.24.0

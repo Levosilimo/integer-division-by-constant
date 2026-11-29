@@ -1,0 +1,3 @@
+refbench live - built from the official Ubuntu ISO by make_live_usb.sh
+core   blocks.c sha256 will be stamped here at build time
+stamp  build time will be stamped here

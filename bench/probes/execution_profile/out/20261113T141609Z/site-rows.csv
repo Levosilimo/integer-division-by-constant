@@ -1,0 +1,18 @@
+C,busybox-O2,processes,539
+R,busybox-O2,5526f0,sdivx,0,12497
+R,busybox-O2,552844,sdivx,0,3999
+R,busybox-O2,4073b8,udivx,1,529
+R,busybox-O2,470320,udivx,0,529
+R,busybox-O2,470420,udivx,0,529
+R,busybox-O2,470454,udivx,1,529
+R,busybox-O2,472a7c,udivx,0,529
+R,busybox-O2,4c71f8,sdivw,1,529
+R,busybox-O2,423d1c,udivx,0,528
+R,busybox-O2,5998a4,udivw,0,51
+R,busybox-O2,599994,udivw,0,37
+R,busybox-O2,4c8648,udivw,1,20
+R,busybox-O2,4c86dc,udivw,1,10
+R,busybox-O2,4328e8,sdivw,1,1
+R,busybox-O2,5b647c,udivx,0,1
+S,busybox-O2,division_executions,20318,immediate_executions,1618,immediate_share,8.0,distinct_sites_executed,15,of_sites,310,top5_share,89.0
+# top 8: sdivx@5526f0:12497, sdivx@552844:3999, udivx@4073b8:529, udivx@470320:529, udivx@470420:529, udivx@470454:529, udivx@472a7c:529, sdivw@4c71f8:529

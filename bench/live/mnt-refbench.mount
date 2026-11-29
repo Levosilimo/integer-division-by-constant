@@ -1,0 +1,14 @@
+[Unit]
+Description=The stick's REFBENCH partition: the payload, and the only writable place a live session may use
+DefaultDependencies=no
+After=systemd-udev-settle.service local-fs-pre.target
+Before=multi-user.target
+
+[Mount]
+What=/dev/disk/by-label/REFBENCH
+Where=/mnt/refbench
+Type=auto
+Options=rw,nofail,x-systemd.device-timeout=15s
+
+[Install]
+WantedBy=multi-user.target

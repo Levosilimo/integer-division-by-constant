@@ -1,0 +1,291 @@
+Checking "python3" ...
+Python 3.12.3
+"python3" has been detected
+Activating ESP-IDF 5.4
+Setting IDF_PATH to '/opt/esp/idf'.
+* Checking python version ... 3.12.3
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+--- esp-idf-monitor 1.10.0 on /dev/ttyACM1 115200
+--- Standard input is not a TTY, running in non-interactive mode. Reading commands from stdin: reset, flash, flash-all, app-flash, output, log, timestamps, bootloader, send <text>, sleep <seconds>, expect [--timeout <seconds>] <regex>, exit | Quit: 'exit' command, EOF or Ctrl+C
+--- No commands on standard input, watching serial output only...
+Executing action: monitor
+Running idf_monitor in directory /project/core/hosts/esp32
+Executing "/opt/esp/python_env/idf5.4_py3.12_env/bin/python /opt/esp/idf/tools/idf_monitor.py -p /dev/ttyACM1 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace /project/core/hosts/esp32/build-esp32c3/refbench_esp.elf -m '/opt/esp/python_env/idf5.4_py3.12_env/bin/python' '/opt/esp/idf/tools/idf.py' '-B' 'build-esp32c3' '-p' '/dev/ttyACM1'"...
+quotient_width,quot_width,0,0.0000,40.1929,zero quotient: divideESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200cba0
+--- 0x4200cba0: divide_n_times_then_add at /project/core/measure.c:39(inlined by) chain_one_division at /project/core/measure.c:46(inlined by) run_chain at /project/core/measure.c:61(inlined by) run_best at /project/core/measure.c:70(inlined by) cost_of_one_more_division at /project/core/measure.c:147
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15b4
+load:0x403cc710,len:0xc44
+load:0x403ce710,len:0x2fbc
+entry 0x403cc71a
+[0;32mI (24) boot: ESP-IDF v5.4.4-1553-g30157ecc001 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 21 2026 16:24:09[0m
+[0;32mI (25) boot: chip revision: v0.4[0m
+[0;32mI (25) boot: efuse block revision: v1.3[0m
+[0;32mI (25) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (25) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (25) boot: Partition Table:[0m
+[0;32mI (25) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (26) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (26) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0a784h ( 42884) map[0m
+[0;32mI (34) esp_image: segment 1: paddr=0001a7ac vaddr=3fc8ac00 size=01570h (  5488) load[0m
+[0;32mI (35) esp_image: segment 2: paddr=0001bd24 vaddr=40380000 size=042f4h ( 17140) load[0m
+[0;32mI (38) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=18784h (100228) map[0m
+[0;32mI (54) esp_image: segment 4: paddr=000387ac vaddr=403842f4 size=06858h ( 26712) load[0m
+[0;32mI (60) esp_image: segment 5: paddr=0003f00c vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (63) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (63) boot: Disabling RNG early entropy source...[0m
+[0;32mI (64) cpu_start: Unicore app[0m
+[0;32mI (72) cpu_start: Pro cpu start user code[0m
+[0;32mI (72) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (72) app_init: Application information:[0m
+[0;32mI (73) app_init: Project name:     refbench_esp[0m
+[0;32mI (73) app_init: App version:      1[0m
+[0;32mI (73) app_init: Compile time:     Nov 21 2026 16:24:01[0m
+[0;32mI (73) app_init: ELF file SHA256:  30c3316ff...[0m
+[0;32mI (73) app_init: ESP-IDF:          v5.4.4-1553-g30157ecc001[0m
+[0;32mI (73) efuse_init: Min chip rev:     v0.3[0m
+[0;32mI (73) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (73) efuse_init: Chip rev:         v0.4[0m
+[0;32mI (73) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (74) heap_init: At 3FC93260 len 0002CDA0 (179 KiB): RAM[0m
+[0;32mI (74) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM[0m
+[0;32mI (74) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM[0m
+[0;32mI (74) heap_init: At 5000001C len 00001FCC (7 KiB): RTCRAM[0m
+[0;32mI (75) spi_flash: detected chip: generic[0m
+[0;32mI (75) spi_flash: flash io: dio[0m
+[0;32mI (75) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (75) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (76) main_task: Started on CPU0[0m
+[0;32mI (76) main_task: Calling app_main()[0m
+# refbench: constants derived by gm.py, forms proved over all 2^32 dividends
+# arch=riscv32-esp32c3
+# cpu_brand=ESP32-C3 (RISC-V RV32IMC, 160 MHz)
+# pinned=esp-single-core (uniprocessor, no scheduler contention to remove)
+# core_sha256=d902c8fdc6287733ab34d1aafc4ee1020ed49741e63e549d6b4b892eb4428b9b
+# divisor=7
+# time_base_first_sample=5.0279
+# control_chain=5.0196 cycles per iteration of the add chain
+# unit=1.0000 (cycles: the clock counts them)
+block,label,param,cycles,cycleadd_only,note
+# clock settle: unknown, this host cannot see its own clock
+quotient_width,quot_width,0,0.0000,40.1929,zero quotient: dividend below the divisor
+quotient_width,quot_width,2,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,4,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,6,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,8,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,10,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,12,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,14,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,16,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,18,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,20,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,22,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,24,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,26,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,28,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,30,overflow,,x/d != q, cell excluded
+divisor_width,div_width,3,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,7,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,8,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,15,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,16,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,31,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,63,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,255,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,1023,undecided,,the two margins disagree by more than 0.10
+divisor_width,div_width,4095,undecided,,the two margins disagree by more than 0.10
+quotient_width,quot_width,30,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,4,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,8,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,12,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,16,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,20,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,24,undecided,,the two margins disagree by more than 0.10
+dividend_width,divd_width,28,undecided,,the two margins disagree by more than 0.10
+form_latency,divider,200000,40.1937,5.0232,raw minus add chain
+form_latency,listing2_magic_in_memory,200000,11.0540,5.0232,raw minus add chain
+form_latency,listing2_magic_inline,200000,11.0540,5.0232,raw minus add chain
+# form_latency listing2_magic_preshrunk skipped: d=7 is odd, this form needs a pre-shift
+form_latency,mitsunari2026_listing5,200000,16.0772,5.0232,raw minus add chain
+form_latency,li1985,200000,12.0578,5.0232,raw minus add chain
+form_latency,add_control,200000,0.0000,5.0232,raw minus add chain
+compiler_choice,7,variable,40.1936,5.0232,the divisor is a variable, so the processor's divider runs
+compiler_choice,7,literal,11.0539,5.0232,the divisor is the literal 7, so the compiler decides
+compiler_choice,8,literal,2.0077,5.0232,a power of two: a shift if the compiler is awake
+# compiler_choice: literal/variable at 7 = 0.28 (below 1.00 means the compiler replaced the divider)
+hidden_add,div_plus_2add,200000,40.1926,,
+hidden_add,add_2add,200000,5.0232,,
+# clock block=hidden_add unknown: this host cannot see its own clock
+control_estimator,div+add,200000,40.1926,,
+control_estimator,add,200000,7.0309,,
+control_estimator,div+mul+add,200000,43.2082,,
+control_estimator,mul_by_1+add,200000,7.0348,,
+control_estimator,mul_by_d+add,200000,9.0425,,
+control_estimator,add_only_same_shape,200000,8.0386,,
+# clock block=control_estimator unknown: this host cannot see its own clock
+two_outputs,d32,quotient,large,33.7901,3.0135,settled=7340032 quotient=1048576
+two_outputs,d32,remainder,large,33.7898,3.0135,settled=7340032 quotient=1048576
+two_outputs,d32,add,large,3.0135,3.0135,control
+two_outputs,d32,quotient-control,large,39.5864,3.0135,division then the remainder's second instruction on the quotient
+# alt=none unavailable at quotient=large: this host has no second instrument or its counters refused to arm
+# two_outputs,d64 skipped: this target has no 64-bit divide instruction (RB_HAVE_64BIT_DIV=0), so a 64-bit
+# cell would time the compiler's __udivdi3 library call and not a divider - refused, not zeroed
+two_outputs,d32,quotient,small,33.7893,3.0134,settled=7 quotient=1
+two_outputs,d32,remainder,small,33.7893,3.0134,settled=7 quotient=1
+two_outputs,d32,add,small,3.0134,3.0134,control
+two_outputs,d32,quotient-control,small,39.5866,3.0134,division then the remainder's second instruction on the quotient
+# alt=none unavailable at quotient=small: this host has no second instrument or its counters refused to arm
+# two_outputs,d64 skipped: this target has no 64-bit divide instruction (RB_HAVE_64BIT_DIV=0), so a 64-bit
+# cell would time the compiler's __udivdi3 library call and not a divider - refused, not zeroed
+# clock block=two_outputs unknown: this host cannot see its own clock
+# form_throughput control: eight add chains cost 1.5069 cycles per operation
+form_throughput,divider,8,35.6693,1.5069,eight independent accumulators, minus add control = 34.1624, iters=20000
+form_throughput,listing2_magic_in_memory,8,10.5483,1.5069,eight independent accumulators, minus add control = 9.0414, iters=24000
+form_throughput,listing2_magic_inline,8,10.6773,1.5069,eight independent accumulators, minus add control = 9.1704, iters=24000
+# form_throughput listing2_magic_preshrunk skipped: d=7 is odd, this form needs a pre-shift
+form_throughput,mitsunari2026_listing5,8,15.5724,1.5069,eight independent accumulators, minus add control = 14.0655, iters=20000
+form_throughput,li1985,8,12.5580,1.5069,eight independent accumulators, minus add control = 11.0510, iters=20000
+# clock block=form_throughput unknown: this host cannot see its own clock
+# constant_divisor_survey variable divisor = 40.1936 cycles per division
+constant_divisor_survey,3,2,7.0347,0.1750,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,7,3,11.0539,0.2750,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,11,4,7.0347,0.1750,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,100,7,8.0385,0.2000,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,365,9,10.0462,0.2499,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,1000,10,8.0385,0.2000,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,4095,12,10.0462,0.2499,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,65537,17,8.0385,0.2000,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,1000003,20,10.0462,0.2499,collapsed to a shift or folded; cheaper than any multiply form
+constant_divisor_survey,2147483647,31,10.0500,0.2500,collapsed to a shift or folded; cheaper than any multiply form
+# clock block=constant_divisor_survey unknown: this host cannot see its own clock
+# value_leak controls: add chain narrow 11.0502, wide 11.0540 cycles per operation
+value_leak,divider,narrow,32.1580,1.0000,quotients up to 3 bits, the reference stream
+value_leak,divider,wide,32.1541,0.9999,quotients 24 to 28 bits
+value_leak,divider,ratio,0.9999,,wide over narrow
+value_leak,mulshift_inline,narrow,9.0462,1.0000,quotients up to 3 bits, the reference stream
+value_leak,mulshift_inline,wide,9.0423,0.9996,quotients 24 to 28 bits
+value_leak,mulshift_inline,ratio,0.9996,,wide over narrow
+# clock block=value_leak unknown: this host cannot see its own clock
+in_flight,1,1,39.1779,5.0152,iters=52000
+in_flight,2,2,36.6697,3.0142,iters=28000
+in_flight,3,3,35.8338,2.3337,iters=20000
+in_flight,4,4,35.4139,2.0100,iters=20000
+in_flight,6,6,34.8341,1.6733,iters=20000
+in_flight,8,8,34.6640,1.5050,iters=20000
+# in_flight plateau=34.6640
+# clock block=in_flight unknown: this host cannot see its own clock
+kernel_variants,fence+volatile+distinct,2,38.1714,0.0000,per division at n=2, iters=27000
+kernel_variants,fence+volatile+same,2,38.1737,0.0000,per division at n=2, iters=27000
+kernel_variants,fence+constant+same,2,37.6714,0.0000,per division at n=2, iters=27000
+kernel_variants,nofence+volatile+same,2,37.1804,0.0000,per division at n=2, iters=27000
+kernel_variants,nofence+constant+same,2,36.1708,0.0000,per division at n=2, iters=28000
+kernel_variants,nofence+constant+distinct,2,36.1719,0.0000,per division at n=2, iters=28000
+# clock block=kernel_variants unknown: this host cannot see its own clock
+# chain_shape skipped: this ISA has no dependency-chain shapes in this file (RB_HAVE_ASM_CHAINS=0), so the price
+# of a second instruction on the path between two divisions has no cell here - and a zero would be a
+# claim, not an absence
+# clock block=chain_shape unknown: this host cannot see its own clock
+# two_destinations skipped: this ISA has no two-destination multiply in this file, so whether a
+# second destination costs a cycle has no cell here - and a zero would be a claim, not an absence
+# clock block=two_destinations unknown: this host cannot see its own clock
+isa_forms,divu,1,34.1654,5.0232,unsigned divide, quotient; minus the add chain of the same shape
+isa_forms,remu,1,35.1694,5.0232,unsigned divide, remainder as a second instruction; minus the add chain of the same shape
+isa_forms,div,1,34.1654,5.0232,signed divide on positive operands; minus the add chain of the same shape
+isa_forms,div_negative,1,34.1654,5.0232,signed divide, negative dividend; minus the add chain of the same shape
+isa_forms,rem,1,35.1694,5.0232,signed remainder on positive operands; minus the add chain of the same shape
+isa_forms,mulhu,1,6.0308,5.0232,the high 32 bits of a 32x32 product; minus the add chain of the same shape
+isa_forms,c26_mulhu_shift,1,7.0346,5.0232,mulhu and a shift: the 2026 listing without a fused opcode; minus the add chain of the same shape
+isa_forms,compiled_x_over_d,1,34.1654,5.0232,what the compiler emits for x / d at -O2; minus the add chain of the same shape
+isa_forms,add,1,5.0232,5.0232,calibration
+# clock block=isa_forms unknown: this host cannot see its own clock
+divisor_quotient_grid,3,1,32,34.7957,34.7940,40.5891,-0.0017,3.0136,control=3.0136
+divisor_quotient_grid,3,2^8,32,34.7986,34.7991,40.5891,0.0005,3.0136,control=3.0136
+divisor_quotient_grid,3,2^16,32,34.7954,34.7947,40.5893,-0.0007,3.0136,control=3.0136
+divisor_quotient_grid,3,2^24,32,34.7957,34.7954,40.5891,-0.0002,3.0136,control=3.0136
+divisor_quotient_grid,3,2^30,32,34.7949,34.7951,40.5891,0.0002,3.0136,control=3.0136
+divisor_quotient_grid,7,1,32,33.7897,33.7898,39.5863,0.0000,3.0136,control=3.0136
+divisor_quotient_grid,7,2^8,32,33.7892,33.7895,39.5863,0.0003,3.0136,control=3.0136
+divisor_quotient_grid,7,2^16,32,33.7892,33.7895,39.5829,0.0003,3.0136,control=3.0136
+divisor_quotient_grid,7,2^24,32,33.7895,33.7897,39.5863,0.0002,3.0136,control=3.0136
+divisor_quotient_grid,7,2^30,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,4095,1,32,24.7469,24.7467,30.5438,-0.0002,3.0136,control=3.0136
+divisor_quotient_grid,4095,2^8,32,24.7467,24.7462,30.5412,-0.0005,3.0136,control=3.0136
+divisor_quotient_grid,4095,2^16,32,24.7462,24.7466,30.5447,0.0003,3.0136,control=3.0136
+divisor_quotient_grid,4095,2^24,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,4095,2^30,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,65537,1,32,19.7209,19.7209,25.5152,-0.0000,3.0135,control=3.0135
+divisor_quotient_grid,65537,2^8,32,19.7209,19.7233,25.5150,0.0024,3.0135,control=3.0135
+divisor_quotient_grid,65537,2^16,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,65537,2^24,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,65537,2^30,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,4294967281,1,32,4.6495,4.6460,10.4439,-0.0034,3.0135,control=3.0135
+divisor_quotient_grid,4294967281,2^8,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,4294967281,2^16,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,4294967281,2^24,64,skipped,,,,,this target has no 64-bit divide instruction
+divisor_quotient_grid,4294967281,2^30,64,skipped,,,,,this target has no 64-bit divide instruction
+# clock block=divisor_quotient_grid unknown: this host cannot see its own clock
+# edges_64bit skipped: every cell of this block is a 64-bit division and this target has no instruction for one
+# clock block=edges_64bit unknown: this host cannot see its own clock
+# divider_busy skipped: no --divider-event= given, so the divider cannot be counted
+instructions_per_chain,dependent_divu,6.0000,40.2567,riscv-mpcer:INST
+instructions_per_chain,dependent_add,3.0000,4.8870,riscv-mpcer:INST
+# divider_count skipped: no --divider-event= or --divider-count-event= given
+# form_exactness samples every 65536-th dividend on this host: the exhaustion does not fit in one run here
+form_exactness,divider,3,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,3,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,3,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,5,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,5,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,5,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,7,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,7,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,7,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_inline,7,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,li1985,7,51200,939524096,wrong,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,9,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,9,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,9,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,11,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,11,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,11,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,13,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,13,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,13,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,14,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,14,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,14,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,19,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,19,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,19,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,25,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,25,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,25,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,107,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,107,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,107,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,divider,1009,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,listing2_magic_in_memory,1009,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+form_exactness,mitsunari2026_listing5,1009,0,0,exact on the sample,checked=65536 of 4294967296 (every 65536)
+# form_exactness proved 11 divisor(s) for the derived forms and 1 for the Li 1985 routine, which holds for d=7 alone
+# done
+# exit=0

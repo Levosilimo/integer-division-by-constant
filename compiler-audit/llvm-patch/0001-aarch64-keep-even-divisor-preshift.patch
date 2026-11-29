@@ -1,0 +1,147 @@
+diff --git a/llvm/include/llvm/CodeGen/TargetLowering.h b/llvm/include/llvm/CodeGen/TargetLowering.h
+index 37fc0d7817e8..f0fb87a6ab7a 100644
+--- a/llvm/include/llvm/CodeGen/TargetLowering.h
++++ b/llvm/include/llvm/CodeGen/TargetLowering.h
+@@ -3373,6 +3373,19 @@ public:
+     return false;
+   }
+ 
++  /// Return true when replacing an even divisor's pre-shifted sequence with a
++  /// widened high-half multiply would be a pessimisation on this target, even
++  /// though the zero-extension that widening needs is free.
++  ///
++  /// `isZExtFree` answers whether the extension costs anything; it says nothing
++  /// about the multiply that follows. On a core where the high-half multiply is
++  /// markedly slower than the low-half one, widening trades a cheap pre-shift
++  /// for a dear instruction, and the extension being free does not make that a
++  /// good trade. Targets override this to say so.
++  virtual bool preferEvenDivisorPreShift(EVT FromTy, EVT ToTy) const {
++    return false;
++  }
++
+   virtual bool isZExtFree(EVT FromTy, EVT ToTy) const { return false; }
+   virtual bool isZExtFree(LLT FromTy, LLT ToTy, LLVMContext &Ctx) const {
+     return isZExtFree(getApproximateEVTForLLT(FromTy, Ctx),
+diff --git a/llvm/lib/CodeGen/SelectionDAG/TargetLowering.cpp b/llvm/lib/CodeGen/SelectionDAG/TargetLowering.cpp
+index af5761643d50..1b2433cfa4af 100644
+--- a/llvm/lib/CodeGen/SelectionDAG/TargetLowering.cpp
++++ b/llvm/lib/CodeGen/SelectionDAG/TargetLowering.cpp
+@@ -7325,7 +7325,14 @@ SDValue TargetLowering::BuildUDIV(SDNode *N, SelectionDAG &DAG,
+   // path is only worthwhile over the even-divisor rewrite on targets that
+   // zero-extend i32 to i64 for free (e.g. x86-64 and AArch64). Elsewhere (e.g.
+   // RISC-V) keep the even-divisor rewrite, which avoids the explicit extension.
+-  const bool AllowEvenToWiden = AllowWiden && isZExtFree(VT, WideSVT);
++  //
++  // A free extension is necessary but not sufficient: the widened path also
++  // swaps the cheap low-half multiply for a high-half one, and on cores where
++  // the high-half multiply is much dearer that trade loses even when the
++  // extension costs nothing. A target that knows this says so through
++  // preferEvenDivisorPreShift, and then the pre-shift is kept.
++  const bool AllowEvenToWiden =
++      AllowWiden && isZExtFree(VT, WideSVT) && !preferEvenDivisorPreShift(VT, WideSVT);
+ 
+   bool UseNPQ = false, UsePreShift = false, UsePostShift = false;
+   bool UseWiden = false;
+diff --git a/llvm/lib/Target/AArch64/AArch64ISelLowering.cpp b/llvm/lib/Target/AArch64/AArch64ISelLowering.cpp
+index c1e9d775cd96..6adbde2c110e 100644
+--- a/llvm/lib/Target/AArch64/AArch64ISelLowering.cpp
++++ b/llvm/lib/Target/AArch64/AArch64ISelLowering.cpp
+@@ -60,6 +60,7 @@
+ #include "llvm/CodeGen/TargetInstrInfo.h"
+ #include "llvm/CodeGen/TargetOpcodes.h"
+ #include "llvm/CodeGen/ValueTypes.h"
++#include "llvm/MC/TargetRegistry.h"
+ #include "llvm/CodeGenTypes/MachineValueType.h"
+ #include "llvm/IR/Attributes.h"
+ #include "llvm/IR/Constants.h"
+@@ -98,7 +99,6 @@
+ #include <cassert>
+ #include <cctype>
+ #include <cstdint>
+-#include <cstdlib>
+ #include <iterator>
+ #include <limits>
+ #include <optional>
+@@ -18999,6 +18999,70 @@ bool AArch64TargetLowering::isProfitableToHoist(Instruction *I) const {
+ 
+ // All 32-bit GPR operations implicitly zero the high-half of the corresponding
+ // 64-bit GPR.
++// The widened high-half path is only worth its cost when the high-half multiply
++// is about as cheap as the low-half one. Cortex-A72 prices UMULL at 4 cycles and
++// one per 2, UMULH at 6 and one per 4 (Software Optimization Guide UAN 0016A);
++// measured on a Pi 400 the pre-shifted form reads 4.00 cycles against 6.00.
++//
++// The decision must be taken from the schedule rather than from the processor
++// family, because BuildUDIV can run on a subtarget whose features are not final
++// yet - that is exactly the mistake this function originally made, and it made
++// the earlier version of this patch silently do nothing for real programs.
++bool AArch64TargetLowering::preferEvenDivisorPreShift(EVT FromTy,
++                                                      EVT ToTy) const {
++  if (!FromTy.isInteger() || !ToTy.isInteger())
++    return false;
++  if (FromTy.getSizeInBits() != 32 || ToTy.getSizeInBits() != 64)
++    return false;
++  // Ask the scheduling model what the two multiplies cost here, rather than
++  // listing CPU names. A name in this position asserts a price without reading
++  // one, so any core added to the table inherits the cheapest assumption by
++  // default, and any core whose prices change silently keeps the old answer.
++  //
++  // During lowering `Subtarget` can still be the module's default rather than
++  // the CPU the command line named - that is what made the first version of
++  // this patch do nothing on a real program. Ask the target machine which CPU
++  // it was built for and fetch that CPU's schedule. This is a one-off at
++  // lowering time, not a per-instruction cost.
++  const AArch64TargetMachine &TM = static_cast<const AArch64TargetMachine &>(
++      getTargetMachine());
++  StringRef CPU = TM.getTargetCPU();
++  if (CPU.empty())
++    CPU = Subtarget->getCPU();
++  if (CPU.empty() || CPU == "generic")
++    return false;
++  // Build the subtarget the target machine would build for the CPU it was
++  // told to compile for. `Subtarget` is not that during lowering: it can still
++  // be the module default, which is what makes a schedule read from it answer
++  // cortex-a72 for every core.
++  std::string Err;
++  const Target &T = TM.getTarget();
++  std::unique_ptr<MCSubtargetInfo> STI(
++      T.createMCSubtargetInfo(TM.getTargetTriple(), CPU, TM.getTargetFeatureString()));
++  if (!STI)
++    return false;
++  const MCSchedModel &SM = STI->getSchedModel();
++  if (!SM.hasInstrSchedModel())
++    return false;
++  const MCInstrInfo &MII = *TM.getMCInstrInfo();
++  auto latencyOf = [&](unsigned Opcode) -> int {
++    const MCInstrDesc &Desc = MII.get(Opcode);
++    const MCSchedClassDesc *SC = SM.getSchedClassDesc(Desc.getSchedClass());
++    if (!SC || !SC->isValid() || SC->NumWriteLatencyEntries == 0)
++      return -1;
++    return STI->getWriteLatencyEntry(SC, 0)->Cycles;
++  };
++  // `umull` assembles to the accumulating long form with XZR as the addend.
++  int LatWideLow = latencyOf(AArch64::UMADDLrrr);
++  int LatWideHigh = latencyOf(AArch64::UMULHrr);
++  if (LatWideLow < 0 || LatWideHigh < 0)
++    return false;
++  // The pre-shift adds one cycle of latency, the shift itself, per division.
++  // The widening adds whatever the high-half multiply costs over the low-half
++  // one. Keep the pre-shift when that gap is larger than the shift it saves.
++  return LatWideHigh > LatWideLow + 1;
++}
++
+ bool AArch64TargetLowering::isZExtFree(Type *Ty1, Type *Ty2) const {
+   if (!Ty1->isIntegerTy() || !Ty2->isIntegerTy())
+     return false;
+diff --git a/llvm/lib/Target/AArch64/AArch64ISelLowering.h b/llvm/lib/Target/AArch64/AArch64ISelLowering.h
+index 1f4419000824..40c2d774ea00 100644
+--- a/llvm/lib/Target/AArch64/AArch64ISelLowering.h
++++ b/llvm/lib/Target/AArch64/AArch64ISelLowering.h
+@@ -223,6 +223,7 @@ public:
+ 
+   bool isZExtFree(Type *Ty1, Type *Ty2) const override;
+   bool isZExtFree(EVT VT1, EVT VT2) const override;
++  bool preferEvenDivisorPreShift(EVT FromTy, EVT ToTy) const override;
+   bool isZExtFree(SDValue Val, EVT VT2) const override;
+ 
+   bool optimizeExtendOrTruncateConversion(

@@ -1,0 +1,16 @@
+# Added source lines in the patch that puts the cost into the target, comments excluded.
+# Counted by tools/paper-number-owners.tsv's own rule: lines starting '+' that are neither
+# the '+++' header nor a comment nor blank.
+#
+# 0001 alone, which is the mechanism - the hook and its two call sites - is 43.
+# 0002 adds 3 more where it points cortex-a72 at the new schedule model instead of borrowing
+# the A57 one. Together, 46.
+#
+# 0002's remaining 105 lines are AArch64SchedA72.td, the per-microarchitecture price table
+# transcribed from ARM UAN 0016A. That is data, not a change to the compiler's logic, and quoting it
+# as part of the patch would inflate a 46-line change by more than three times. The hunk holds 246
+# added lines in total; 114 of those are the table's own comments and 27 are blank, leaving 105 of
+# code. check-line-count.py recomputes all of these from the two patches.
+mechanism-hook             43
+processor-model-entry       3
+total                      46

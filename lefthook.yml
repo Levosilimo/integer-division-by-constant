@@ -1,0 +1,11 @@
+pre-commit:
+  parallel: false
+  commands:
+    clean-tree:
+      run: sh tools/check_clean.sh core
+    events-current:
+      run: python3 tools/gen_events.py --check
+    params-current:
+      run: python3 tools/gen_params.py --check
+    hosts-link:
+      run: sh tools/check_hosts.sh

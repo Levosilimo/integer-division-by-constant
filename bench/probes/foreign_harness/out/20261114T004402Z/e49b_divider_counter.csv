@@ -1,0 +1,18 @@
+# The same six kernels under two configurations of the pinned Tiger Lake machine.
+# cfg=cfg_TigerLake_common.txt carries no divider counter; cfg=cfg_TigerLake_all_core.txt carries
+# 14.09.CMSK=1 ARITH.DIVIDER_ACTIVE. Both are reported, because the table's claim is that the two
+# configurations give the same cycles, so the counter is read off the same measurement.
+# nanoBench commit 36c077fd30db11e8c83cedfcb58daa505d1d0b12, nb_km.c sha256 a70ccdc5b79ca0e8b6a9c74c5e44b40c995083259c36313145f51f6efe65ddca.
+config,kernel,asm,cycles,arith_divider_active,inst_retired
+common,control_add,"ADD EAX, 0x600000",1.00,,1.00
+common,control_mov,"MOV EAX, EDX",0.25,,1.00
+common,q_xor_before,"XOR EDX, EDX; DIV ECX; ADD EAX, 0x600000",12.00,,3.00
+common,r_xor_before,"XOR EDX, EDX; DIV ECX; MOV EAX, EDX; ADD EAX, 0x600000",17.00,,4.00
+common,q_xor_after,"DIV ECX; ADD EAX, 0x600000; XOR EDX, EDX",12.00,,3.00
+common,r_xor_after,"DIV ECX; MOV EAX, EDX; ADD EAX, 0x600000; XOR EDX, EDX",17.00,,4.00
+all_core,control_add,"ADD EAX, 0x600000",1.00,0.00,1.00
+all_core,control_mov,"MOV EAX, EDX",0.25,0.00,1.00
+all_core,q_xor_before,"XOR EDX, EDX; DIV ECX; ADD EAX, 0x600000",12.00,6.00,3.00
+all_core,r_xor_before,"XOR EDX, EDX; DIV ECX; MOV EAX, EDX; ADD EAX, 0x600000",17.00,6.00,4.00
+all_core,q_xor_after,"DIV ECX; ADD EAX, 0x600000; XOR EDX, EDX",12.00,6.00,3.00
+all_core,r_xor_after,"DIV ECX; MOV EAX, EDX; ADD EAX, 0x600000; XOR EDX, EDX",17.00,6.00,4.00

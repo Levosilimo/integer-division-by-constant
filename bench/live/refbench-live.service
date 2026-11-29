@@ -1,0 +1,26 @@
+[Unit]
+Description=refbench live session (network menu, measurement, result on screen)
+# The payload is not part of this image and never will be: it changes whenever the harness does, and repacking a 1.2 GB
+# squashfs layer for a two-line change is how images go stale. It lives on the stick's REFBENCH partition, which the
+# mount unit below brings up first.
+Requires=mnt-refbench.mount
+After=mnt-refbench.mount NetworkManager.service
+Wants=NetworkManager.service
+ConditionPathExists=/mnt/refbench/payload/refbench-live.sh
+
+[Service]
+Type=oneshot
+# The console, not the journal: the person standing at the laptop has to see the network menu and the result.
+StandardInput=tty
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=no
+TTYVTDisallocate=no
+ExecStart=/mnt/refbench/payload/refbench-live.sh
+TimeoutStartSec=3600
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

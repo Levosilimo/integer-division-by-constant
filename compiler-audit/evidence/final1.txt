@@ -1,0 +1,140 @@
+### What the checksum lines attest, and what they do not
+# "checksum" in these logs is the SUM OF THE RESULTS the program computes, not a hash of the
+# binary. Two binaries that implement the same arithmetic must print the same sum - that is the
+# correctness check, and it is why divbase and divpatch carry the same value.
+# It does not identify the build. The builds are identified here:
+#   llc-base    md5 cb241b20319f006ccf1c7e117b2023bb
+#   llc-patched md5 91bd932620770656b0160468e7848a64
+# and the emitted loop bodies are kept beside this file as z-base.s and z-patched.s, in which
+#   z-base.s    8 umulh, 0 umull
+#   z-patched.s 0 umulh, 8 umull
+# A previous reviewer read the identical sums as identical binaries and was right to: nothing in
+# the log said otherwise.
+
+### checksums
+divbase: 2666847680
+divpatch: 2666847680
+dil3-base: 2077765344
+dil3-patched: 2077765344
+### NULL control (divbase vs divnull, identical)
+divbase 559091
+divnull 559061
+divbase 559736
+divnull 559148
+divbase 222254
+divnull 186356
+divbase 186292
+divnull 186543
+divbase 186697
+divnull 186516
+divbase 186299
+divnull 185942
+divbase 187562
+divnull 186979
+divbase 186270
+divnull 186030
+divbase 186320
+divnull 186103
+divbase 186186
+divnull 187223
+divbase 186051
+divnull 186097
+divbase 186049
+divnull 186099
+divbase 186083
+divnull 185944
+divbase 186188
+divnull 186167
+divbase 186038
+divnull 185973
+divbase 186248
+divnull 185898
+divbase 186269
+divnull 185882
+divbase 186178
+divnull 186111
+divbase 186017
+divnull 186081
+divbase 186126
+divnull 188515
+### MAIN divbench
+divbase 186081
+divpatch 117954
+divbase 186043
+divpatch 117799
+divbase 185856
+divpatch 128765
+divbase 186040
+divpatch 117788
+divbase 186176
+divpatch 122226
+divbase 186068
+divpatch 118361
+divbase 185989
+divpatch 124921
+divbase 186059
+divpatch 117742
+divbase 185905
+divpatch 117690
+divbase 186151
+divpatch 117814
+divbase 185990
+divpatch 118558
+divbase 185969
+divpatch 118500
+divbase 185931
+divpatch 125083
+divbase 186060
+divpatch 129534
+divbase 185891
+divpatch 117847
+divbase 186196
+divpatch 117743
+divbase 188167
+divpatch 117923
+divbase 186311
+divpatch 124839
+divbase 185958
+divpatch 117794
+divbase 186225
+divpatch 128843
+divbase 186008
+divpatch 122101
+divbase 186053
+divpatch 117754
+divbase 186039
+divpatch 128435
+divbase 185955
+divpatch 117832
+divbase 185997
+divpatch 117878
+divbase 185935
+divpatch 117753
+divbase 186148
+divpatch 130771
+divbase 186225
+divpatch 117689
+divbase 185926
+divpatch 118487
+divbase 186003
+divpatch 117776
+divbase 185937
+divpatch 117771
+divbase 186096
+divpatch 117819
+divbase 187838
+divpatch 117991
+divbase 186475
+divpatch 117903
+divbase 186238
+divpatch 118438
+divbase 186130
+divpatch 125053
+divbase 185873
+divpatch 117736
+divbase 186033
+divpatch 117777
+divbase 186010
+divpatch 117804
+divbase 186128
+divpatch 117903

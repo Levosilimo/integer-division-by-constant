@@ -1,0 +1,25 @@
+# The collector: a place a capture can land when the machine that took it has no business holding a repository
+# credential.
+#
+# Why it exists next to the git push rather than instead of it: the push is the durable, reviewable path - the capture
+# arrives as a file in a commit and the gates run on it - but it needs write access to a public repository, and a
+# machine we are borrowing has no reason to hold that. An upload needs one shared token and nothing else. The two paths
+# are not redundant in practice: the collector is also the only path that works when the capture is taken on a network
+# where pushing fails, and it is where a capture shows up while its author's commit is still local.
+#
+#   wrangler deploy --name arch-bench-collector            # from this directory
+#   wrangler secret put COLLECTOR_TOKEN --name arch-bench-collector
+#   wrangler kv namespace create CAPTURES --name arch-bench-collector   # then paste the id below
+name = "arch-bench-collector"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# One namespace, one key per capture. A capture is 7-8 KiB, so the free tier holds thousands; the listing is read from
+# KV keys with their metadata rather than from a stored index, because an index is a second place that can disagree.
+[[kv_namespaces]]
+binding = "CAPTURES"
+id = "32da089ec5694d6b8fc4241066329573"
+
+# explicit: serve on the account subdomain (workers.dev). Without it a deploy from a config with no routes can land
+# without a public entry point, and the fetch then answers 404 "not found" from the edge rather than from this script.
+workers_dev = true

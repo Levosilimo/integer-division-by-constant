@@ -1,0 +1,10 @@
+run_sha256,f049e76f666ffdbb6caff52c26328b343f2f2f092b02672a5446de4f6d7d29da
+run_path,run.sh
+probe,corpus_sites
+started,20261114T010221Z
+scan_sha256,1c28ed6db8be78886952666afa4c53077cfdcbb26a6d27ead9633616add5999f
+site_rows,1192
+decoder,alpine_3.20,GNU objdump (GNU Binutils for Debian) 2.40
+decoder,arm64_debian_bookworm_slim,GNU objdump (GNU Binutils for Debian) 2.40
+decoder,debian_bookworm_slim,GNU objdump (GNU Binutils for Debian) 2.40
+decoder,postgres_16,GNU objdump (GNU Binutils for Debian) 2.40

@@ -1,0 +1,22 @@
+C,busybox-Os,processes,539
+R,busybox-Os,51ff10,udivw,1,39486
+R,busybox-Os,5368b8,sdivx,0,16496
+R,busybox-Os,520434,udivw,1,4674
+R,busybox-Os,407378,udivx,1,529
+R,busybox-Os,470800,udivx,0,529
+R,busybox-Os,470900,udivx,0,529
+R,busybox-Os,470934,udivx,1,529
+R,busybox-Os,472f5c,udivx,0,529
+R,busybox-Os,4c77e8,sdivw,1,529
+R,busybox-Os,42411c,udivx,0,528
+R,busybox-Os,5203a0,udivw,1,76
+R,busybox-Os,5714f0,udivw,0,51
+R,busybox-Os,571624,udivw,0,37
+R,busybox-Os,4c8854,udivw,1,30
+R,busybox-Os,4c8884,udivw,0,30
+R,busybox-Os,588468,udivw,1,3
+R,busybox-Os,58838c,udivw,1,2
+R,busybox-Os,432ce8,sdivw,1,1
+R,busybox-Os,587ce4,udivx,0,1
+S,busybox-Os,division_executions,64589,immediate_executions,45859,immediate_share,71.0,distinct_sites_executed,19,of_sites,435,top5_share,95.5
+# top 8: udivw@51ff10:39486, sdivx@5368b8:16496, udivw@520434:4674, udivx@407378:529, udivx@470800:529, udivx@470900:529, udivx@470934:529, udivx@472f5c:529

@@ -1,0 +1,2441 @@
+{
+ "amd": {
+  "events": {
+   "amdzen1": [
+    {
+     "BriefDescription": "Div Cycles Busy count.",
+     "EventCode": "0xd3",
+     "EventName": "ex_div_busy",
+     "file": "x86/amdzen1/core.json"
+    },
+    {
+     "BriefDescription": "Div Op Count.",
+     "EventCode": "0xd4",
+     "EventName": "ex_div_count",
+     "file": "x86/amdzen1/core.json"
+    }
+   ],
+   "amdzen2": [
+    {
+     "BriefDescription": "Div Cycles Busy count.",
+     "EventCode": "0xd3",
+     "EventName": "ex_div_busy",
+     "file": "x86/amdzen2/core.json"
+    },
+    {
+     "BriefDescription": "Div Op Count.",
+     "EventCode": "0xd4",
+     "EventName": "ex_div_count",
+     "file": "x86/amdzen2/core.json"
+    }
+   ],
+   "amdzen3": [
+    {
+     "BriefDescription": "Div Cycles Busy count.",
+     "EventCode": "0xd3",
+     "EventName": "ex_div_busy",
+     "file": "x86/amdzen3/core.json"
+    },
+    {
+     "BriefDescription": "Div Op Count.",
+     "EventCode": "0xd4",
+     "EventName": "ex_div_count",
+     "file": "x86/amdzen3/core.json"
+    }
+   ],
+   "amdzen4": [
+    {
+     "BriefDescription": "Number of cycles the divider is busy.",
+     "EventCode": "0xd3",
+     "EventName": "ex_div_busy",
+     "file": "x86/amdzen4/core.json"
+    },
+    {
+     "BriefDescription": "Divide ops executed.",
+     "EventCode": "0xd4",
+     "EventName": "ex_div_count",
+     "file": "x86/amdzen4/core.json"
+    }
+   ],
+   "amdzen5": [
+    {
+     "BriefDescription": "Number of cycles the divider is busy.",
+     "EventCode": "0xd3",
+     "EventName": "ex_div_busy",
+     "file": "x86/amdzen5/execution.json"
+    },
+    {
+     "BriefDescription": "Divide ops executed.",
+     "EventCode": "0xd4",
+     "EventName": "ex_div_count",
+     "file": "x86/amdzen5/execution.json"
+    }
+   ],
+   "amdzen6": [
+    {
+     "BriefDescription": "Cycles where the divider is busy.",
+     "EventCode": "0xd3",
+     "EventName": "ex_div_busy",
+     "file": "x86/amdzen6/execution.json"
+    },
+    {
+     "BriefDescription": "Divide ops executed.",
+     "EventCode": "0xd4",
+     "EventName": "ex_div_count",
+     "file": "x86/amdzen6/execution.json"
+    }
+   ]
+  },
+  "models": {
+   "17": [
+    "amdzen1",
+    "amdzen2"
+   ],
+   "19": [
+    "amdzen3",
+    "amdzen4"
+   ],
+   "1a": [
+    "amdzen5",
+    "amdzen6"
+   ]
+  }
+ },
+ "intel": {
+  "events": {
+   "ADL_events_alderlake_goldencove": [
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.FPDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FP_DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "ARITH.FPDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "This event counts the cycles the integer divider is busy.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.IDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.INT_DIVIDER_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.DIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x09"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "ADL_events_alderlake_gracemont": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and SSE, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Counts the number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles any of the two integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles the floating point divider is in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "This event is deprecated.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_OCCUPANCY",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_UOPS",
+     "UMask": "0x0c"
+    }
+   ],
+   "ARL_events_arrowlake_crestmont": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    }
+   ],
+   "ARL_events_arrowlake_lioncove": [
+    {
+     "BriefDescription": "Cycles when floating-point divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when integer divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "ARL_events_arrowlake_skymont": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt)",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Counts the number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of active floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    }
+   ],
+   "BDW-DE_events_broadwellde": [
+    {
+     "BriefDescription": "Cycles when divider is busy executing divide operations",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV_ACTIVE",
+     "UMask": "0x01"
+    }
+   ],
+   "BDW_events_broadwell": [
+    {
+     "BriefDescription": "Cycles when divider is busy executing divide operations",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV_ACTIVE",
+     "UMask": "0x01"
+    }
+   ],
+   "BDX_events_broadwellx": [
+    {
+     "BriefDescription": "Cycles when divider is busy executing divide operations",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV_ACTIVE",
+     "UMask": "0x01"
+    }
+   ],
+   "BNL_events_bonnell": [
+    {
+     "BriefDescription": "Divide operations executed.",
+     "CounterMask": "0",
+     "EventCode": "0x13",
+     "EventName": "DIV.S",
+     "UMask": "0x1"
+    },
+    {
+     "BriefDescription": "Divide operations retired",
+     "CounterMask": "0",
+     "EventCode": "0x13",
+     "EventName": "DIV.AR",
+     "UMask": "0x81"
+    },
+    {
+     "BriefDescription": "Cycles the divider is busy.",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "CYCLES_DIV_BUSY",
+     "UMask": "0x1"
+    },
+    {
+     "BriefDescription": "Cycles issue is stalled due to div busy.",
+     "CounterMask": "0",
+     "EventCode": "0xDC",
+     "EventName": "RESOURCE_STALLS.DIV_BUSY",
+     "UMask": "0x2"
+    }
+   ],
+   "CLX_events_cascadelakex": [
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations. Accounts for integer and floating-point operations.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    }
+   ],
+   "CWF_events_clearwaterforest": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x40"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x80"
+    },
+    {
+     "BriefDescription": "Counts number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    }
+   ],
+   "EHL_events_elkhartlake": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and SSE, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "This event is deprecated.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "CYCLES_DIV_BUSY.ANY",
+     "UMask": "0x00"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles the integer divider is busy.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "CYCLES_DIV_BUSY.IDIV",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles the floating point divider is busy.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "CYCLES_DIV_BUSY.FPDIV",
+     "UMask": "0x02"
+    }
+   ],
+   "EMR_events_emeraldrapids": [
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.FPDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FP_DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "ARITH.FPDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "This event counts the cycles the integer divider is busy.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.IDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.INT_DIVIDER_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.DIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x09"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "GLM_events_goldmont": [
+    {
+     "BriefDescription": "Floating point divide uops retired. (Precise Event Capable)",
+     "CounterMask": "0",
+     "EventCode": "0xC2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Integer divide uops retired. (Precise Event Capable)",
+     "CounterMask": "0",
+     "EventCode": "0xC2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Cycles a divider is busy",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.ALL",
+     "UMask": "0x00"
+    },
+    {
+     "BriefDescription": "Cycles the integer divide unit is busy",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.IDIV",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles the FP divide unit is busy",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.FPDIV",
+     "UMask": "0x02"
+    }
+   ],
+   "GLP_events_goldmontplus": [
+    {
+     "BriefDescription": "Floating point divide uops retired (Precise Event Capable)",
+     "CounterMask": "0",
+     "EventCode": "0xC2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Integer divide uops retired (Precise Event Capable)",
+     "CounterMask": "0",
+     "EventCode": "0xC2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Cycles a divider is busy",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.ALL",
+     "UMask": "0x00"
+    },
+    {
+     "BriefDescription": "Cycles the integer divide unit is busy",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.IDIV",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles the FP divide unit is busy",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.FPDIV",
+     "UMask": "0x02"
+    }
+   ],
+   "GNR_events_graniterapids": [
+    {
+     "BriefDescription": "This event counts the cycles the floating point divider is busy.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "This event counts the cycles the integer divider is busy.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "GRR_events_grandridge": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Counts the number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of active floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    }
+   ],
+   "HSW_events_haswell": [
+    {
+     "BriefDescription": "Any uop executed by the Divider. (This includes all divide uops, sqrt, ...)",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_UOPS",
+     "UMask": "0x02"
+    }
+   ],
+   "HSX_events_haswellx": [
+    {
+     "BriefDescription": "Any uop executed by the Divider. (This includes all divide uops, sqrt, ...)",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_UOPS",
+     "UMask": "0x02"
+    }
+   ],
+   "ICL_events_icelake": [
+    {
+     "BriefDescription": "ARITH.FP_DIVIDER_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FP_DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "ICX_events_icelakex": [
+    {
+     "BriefDescription": "ARITH.FP_DIVIDER_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FP_DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "IVB_events_ivybridge": [
+    {
+     "BriefDescription": "Cycles when divider is busy executing divide operations",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Divide operations executed",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV",
+     "UMask": "0x04"
+    }
+   ],
+   "IVT_events_ivytown": [
+    {
+     "BriefDescription": "Cycles when divider is busy executing divide operations",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Divide operations executed",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV",
+     "UMask": "0x04"
+    }
+   ],
+   "JKT_events_Jaketown": [
+    {
+     "BriefDescription": "Cycles when divider is busy executing divide operations.",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Divide operations executed.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV",
+     "UMask": "0x01"
+    }
+   ],
+   "KNL_events_knightslanding": [
+    {
+     "BriefDescription": "Cycles the number of core cycles when divider is busy.  Does not imply a stall waiting for the divider.",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.ALL",
+     "UMask": "0x01"
+    }
+   ],
+   "LNL_events_lunarlake_lioncove": [
+    {
+     "BriefDescription": "Cycles when floating-point divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when integer divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "LNL_events_lunarlake_skymont": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt)",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Counts the number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of active floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "This event is deprecated.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_OCCUPANCY",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_UOPS",
+     "UMask": "0x0c"
+    }
+   ],
+   "MTL_events_meteorlake_crestmont": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Counts the number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of active floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    }
+   ],
+   "MTL_events_meteorlake_redwoodcove": [
+    {
+     "BriefDescription": "This event counts the cycles the floating point divider is busy.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "This event counts the cycles the integer divider is busy.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "NHM-EP_events_NehalemEP": [
+    {
+     "BriefDescription": "Cycles the divider is busy",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.CYCLES_DIV_BUSY",
+     "UMask": "0x1"
+    },
+    {
+     "BriefDescription": "Divide Operations executed",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIV",
+     "UMask": "0x1"
+    }
+   ],
+   "NHM-EX_events_NehalemEX": [
+    {
+     "BriefDescription": "Cycles the divider is busy",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.CYCLES_DIV_BUSY",
+     "UMask": "0x1"
+    },
+    {
+     "BriefDescription": "Divide Operations executed",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIV",
+     "UMask": "0x1"
+    }
+   ],
+   "NVL_events_novalake_arcticwolf": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x40"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x80"
+    },
+    {
+     "BriefDescription": "Counts the number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of active floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    }
+   ],
+   "NVL_events_novalake_coyotecove": [
+    {
+     "BriefDescription": "Cycles when floating-point divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when integer divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "PTL_events_pantherlake_cougarcove": [
+    {
+     "BriefDescription": "Cycles when floating-point divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when integer divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "PTL_events_pantherlake_darkmont": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x40"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x80"
+    },
+    {
+     "BriefDescription": "Counts number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    }
+   ],
+   "RKL_events_rocketlake": [
+    {
+     "BriefDescription": "ARITH.FP_DIVIDER_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FP_DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "SKL_events_skylake": [
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations. Accounts for integer and floating-point operations.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    }
+   ],
+   "SKX_events_skylakex": [
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations. Accounts for integer and floating-point operations.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    }
+   ],
+   "SLM_events_Silvermont": [
+    {
+     "BriefDescription": "Cycles the divider is busy.  Does not imply a stall waiting for the divider.",
+     "CounterMask": "0",
+     "EventCode": "0xCD",
+     "EventName": "CYCLES_DIV_BUSY.ALL",
+     "UMask": "0x01"
+    }
+   ],
+   "SNB_events_sandybridge": [
+    {
+     "BriefDescription": "Cycles when divider is busy executing divide operations.",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Divide operations executed.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FPU_DIV",
+     "UMask": "0x01"
+    }
+   ],
+   "SNR_events_snowridgex": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and SSE, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "This event is deprecated.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "CYCLES_DIV_BUSY.ANY",
+     "UMask": "0x00"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles the integer divider is busy.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "CYCLES_DIV_BUSY.IDIV",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles the floating point divider is busy.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "CYCLES_DIV_BUSY.FPDIV",
+     "UMask": "0x02"
+    }
+   ],
+   "SPR_events_sapphirerapids": [
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.FPDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FP_DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "ARITH.FPDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "This event counts the cycles the integer divider is busy.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.IDIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.INT_DIVIDER_ACTIVE",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "This event is deprecated. Refer to new event ARITH.DIV_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x09"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0xb0",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "SRF_events_sierraforest": [
+    {
+     "BriefDescription": "Counts the number of floating point divide uops retired (x87 and sse, including x87 sqrt).",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.FPDIV",
+     "UMask": "0x08"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divide uops retired.",
+     "CounterMask": "0",
+     "EventCode": "0xc2",
+     "EventName": "UOPS_RETIRED.IDIV",
+     "UMask": "0x10"
+    },
+    {
+     "BriefDescription": "Counts the number of active integer dividers per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_OCCUPANCY",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_ACTIVE",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of active floating point dividers per cycle in the loop stage.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_OCCUPANCY",
+     "UMask": "0x02"
+    },
+    {
+     "BriefDescription": "Counts the number of cycles when any of the floating point or integer dividers are active.",
+     "CounterMask": "1",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.DIV_ACTIVE",
+     "UMask": "0x03"
+    },
+    {
+     "BriefDescription": "Counts the number of integer divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.IDIV_UOPS",
+     "UMask": "0x04"
+    },
+    {
+     "BriefDescription": "Counts the number of floating point divider uops executed per cycle.",
+     "CounterMask": "0",
+     "EventCode": "0xcd",
+     "EventName": "ARITH.FPDIV_UOPS",
+     "UMask": "0x08"
+    }
+   ],
+   "TGL_events_tigerlake": [
+    {
+     "BriefDescription": "ARITH.FP_DIVIDER_ACTIVE",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.FP_DIVIDER_ACTIVE",
+     "UMask": "0x01"
+    },
+    {
+     "BriefDescription": "Cycles when divide unit is busy executing divide or square root operations.",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIVIDER_ACTIVE",
+     "UMask": "0x09"
+    }
+   ],
+   "WSM-EP-DP_events_WestmereEP-DP": [
+    {
+     "BriefDescription": "Cycles the divider is busy",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.CYCLES_DIV_BUSY",
+     "UMask": "0x1"
+    },
+    {
+     "BriefDescription": "Divide Operations executed",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIV",
+     "UMask": "0x1"
+    }
+   ],
+   "WSM-EP-SP_events_WestmereEP-SP": [
+    {
+     "BriefDescription": "Cycles the divider is busy",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.CYCLES_DIV_BUSY",
+     "UMask": "0x1"
+    },
+    {
+     "BriefDescription": "Divide Operations executed",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIV",
+     "UMask": "0x1"
+    }
+   ],
+   "WSM-EX_events_WestmereEX": [
+    {
+     "BriefDescription": "Cycles the divider is busy",
+     "CounterMask": "0",
+     "EventCode": "0x14",
+     "EventName": "ARITH.CYCLES_DIV_BUSY",
+     "UMask": "0x1"
+    },
+    {
+     "BriefDescription": "Divide Operations executed",
+     "CounterMask": "1",
+     "EventCode": "0x14",
+     "EventName": "ARITH.DIV",
+     "UMask": "0x1"
+    }
+   ]
+  },
+  "models": {
+   "06/1a": [
+    {
+     "architecture": "NHM-EP_NehalemEP",
+     "core_type": 0
+    }
+   ],
+   "06/1c": [
+    {
+     "architecture": "BNL_bonnell",
+     "core_type": 0
+    }
+   ],
+   "06/1e": [
+    {
+     "architecture": "NHM-EP_NehalemEP",
+     "core_type": 0
+    }
+   ],
+   "06/1f": [
+    {
+     "architecture": "NHM-EP_NehalemEP",
+     "core_type": 0
+    }
+   ],
+   "06/25": [
+    {
+     "architecture": "WSM-EP-SP_WestmereEP-SP",
+     "core_type": 0
+    }
+   ],
+   "06/26": [
+    {
+     "architecture": "BNL_bonnell",
+     "core_type": 0
+    }
+   ],
+   "06/27": [
+    {
+     "architecture": "BNL_bonnell",
+     "core_type": 0
+    }
+   ],
+   "06/2a": [
+    {
+     "architecture": "SNB_sandybridge",
+     "core_type": 0
+    }
+   ],
+   "06/2c": [
+    {
+     "architecture": "WSM-EP-DP_WestmereEP-DP",
+     "core_type": 0
+    }
+   ],
+   "06/2d": [
+    {
+     "architecture": "JKT_Jaketown",
+     "core_type": 0
+    }
+   ],
+   "06/2e": [
+    {
+     "architecture": "NHM-EX_NehalemEX",
+     "core_type": 0
+    }
+   ],
+   "06/2f": [
+    {
+     "architecture": "WSM-EX_WestmereEX",
+     "core_type": 0
+    }
+   ],
+   "06/35": [
+    {
+     "architecture": "BNL_bonnell",
+     "core_type": 0
+    }
+   ],
+   "06/36": [
+    {
+     "architecture": "BNL_bonnell",
+     "core_type": 0
+    }
+   ],
+   "06/37": [
+    {
+     "architecture": "SLM_Silvermont",
+     "core_type": 0
+    }
+   ],
+   "06/3a": [
+    {
+     "architecture": "IVB_ivybridge",
+     "core_type": 0
+    }
+   ],
+   "06/3c": [
+    {
+     "architecture": "HSW_haswell",
+     "core_type": 0
+    }
+   ],
+   "06/3d": [
+    {
+     "architecture": "BDW_broadwell",
+     "core_type": 0
+    }
+   ],
+   "06/3e": [
+    {
+     "architecture": "IVT_ivytown",
+     "core_type": 0
+    }
+   ],
+   "06/3f": [
+    {
+     "architecture": "HSX_haswellx",
+     "core_type": 0
+    }
+   ],
+   "06/45": [
+    {
+     "architecture": "HSW_haswell",
+     "core_type": 0
+    }
+   ],
+   "06/46": [
+    {
+     "architecture": "HSW_haswell",
+     "core_type": 0
+    }
+   ],
+   "06/47": [
+    {
+     "architecture": "BDW_broadwell",
+     "core_type": 0
+    }
+   ],
+   "06/4a": [
+    {
+     "architecture": "SLM_Silvermont",
+     "core_type": 0
+    }
+   ],
+   "06/4c": [
+    {
+     "architecture": "SLM_Silvermont",
+     "core_type": 0
+    }
+   ],
+   "06/4d": [
+    {
+     "architecture": "SLM_Silvermont",
+     "core_type": 0
+    }
+   ],
+   "06/4e": [
+    {
+     "architecture": "SKL_skylake",
+     "core_type": 0
+    }
+   ],
+   "06/4f": [
+    {
+     "architecture": "BDX_broadwellx",
+     "core_type": 0
+    }
+   ],
+   "06/55": [
+    {
+     "architecture": "SKX_skylakex",
+     "core_type": 0
+    },
+    {
+     "architecture": "CLX_cascadelakex",
+     "core_type": 0
+    }
+   ],
+   "06/56": [
+    {
+     "architecture": "BDW-DE_broadwellde",
+     "core_type": 0
+    }
+   ],
+   "06/57": [
+    {
+     "architecture": "KNL_knightslanding",
+     "core_type": 0
+    }
+   ],
+   "06/5a": [
+    {
+     "architecture": "SLM_Silvermont",
+     "core_type": 0
+    }
+   ],
+   "06/5c": [
+    {
+     "architecture": "GLM_goldmont",
+     "core_type": 0
+    }
+   ],
+   "06/5e": [
+    {
+     "architecture": "SKL_skylake",
+     "core_type": 0
+    }
+   ],
+   "06/5f": [
+    {
+     "architecture": "GLM_goldmont",
+     "core_type": 0
+    }
+   ],
+   "06/6a": [
+    {
+     "architecture": "ICX_icelakex",
+     "core_type": 0
+    }
+   ],
+   "06/6c": [
+    {
+     "architecture": "ICX_icelakex",
+     "core_type": 0
+    }
+   ],
+   "06/7a": [
+    {
+     "architecture": "GLP_goldmontplus",
+     "core_type": 0
+    }
+   ],
+   "06/7d": [
+    {
+     "architecture": "ICL_icelake",
+     "core_type": 0
+    }
+   ],
+   "06/7e": [
+    {
+     "architecture": "ICL_icelake",
+     "core_type": 0
+    }
+   ],
+   "06/85": [
+    {
+     "architecture": "KNL_knightslanding",
+     "core_type": 0
+    }
+   ],
+   "06/86": [
+    {
+     "architecture": "SNR_snowridgex",
+     "core_type": 0
+    }
+   ],
+   "06/8c": [
+    {
+     "architecture": "TGL_tigerlake",
+     "core_type": 0
+    }
+   ],
+   "06/8d": [
+    {
+     "architecture": "TGL_tigerlake",
+     "core_type": 0
+    }
+   ],
+   "06/8e": [
+    {
+     "architecture": "SKL_skylake",
+     "core_type": 0
+    }
+   ],
+   "06/8f": [
+    {
+     "architecture": "SPR_sapphirerapids",
+     "core_type": 0
+    }
+   ],
+   "06/96": [
+    {
+     "architecture": "EHL_elkhartlake",
+     "core_type": 0
+    }
+   ],
+   "06/97": [
+    {
+     "architecture": "ADL_alderlake_gracemont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ADL_alderlake_goldencove",
+     "core_type": 64
+    }
+   ],
+   "06/9a": [
+    {
+     "architecture": "ADL_alderlake_gracemont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ADL_alderlake_goldencove",
+     "core_type": 64
+    }
+   ],
+   "06/9c": [
+    {
+     "architecture": "EHL_elkhartlake",
+     "core_type": 0
+    }
+   ],
+   "06/9e": [
+    {
+     "architecture": "SKL_skylake",
+     "core_type": 0
+    }
+   ],
+   "06/a5": [
+    {
+     "architecture": "SKL_skylake",
+     "core_type": 0
+    }
+   ],
+   "06/a6": [
+    {
+     "architecture": "SKL_skylake",
+     "core_type": 0
+    }
+   ],
+   "06/a7": [
+    {
+     "architecture": "RKL_rocketlake",
+     "core_type": 0
+    }
+   ],
+   "06/aa": [
+    {
+     "architecture": "MTL_meteorlake_crestmont",
+     "core_type": 32
+    },
+    {
+     "architecture": "MTL_meteorlake_redwoodcove",
+     "core_type": 64
+    }
+   ],
+   "06/ac": [
+    {
+     "architecture": "MTL_meteorlake_crestmont",
+     "core_type": 32
+    },
+    {
+     "architecture": "MTL_meteorlake_redwoodcove",
+     "core_type": 64
+    }
+   ],
+   "06/ad": [
+    {
+     "architecture": "GNR_graniterapids",
+     "core_type": 0
+    }
+   ],
+   "06/ae": [
+    {
+     "architecture": "GNR_graniterapids",
+     "core_type": 0
+    }
+   ],
+   "06/af": [
+    {
+     "architecture": "SRF_sierraforest",
+     "core_type": 0
+    }
+   ],
+   "06/b5": [
+    {
+     "architecture": "MTL_meteorlake_crestmont",
+     "core_type": 32
+    },
+    {
+     "architecture": "MTL_meteorlake_redwoodcove",
+     "core_type": 64
+    }
+   ],
+   "06/b6": [
+    {
+     "architecture": "GRR_grandridge",
+     "core_type": 0
+    }
+   ],
+   "06/b7": [
+    {
+     "architecture": "ADL_alderlake_gracemont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ADL_alderlake_goldencove",
+     "core_type": 64
+    }
+   ],
+   "06/ba": [
+    {
+     "architecture": "ADL_alderlake_gracemont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ADL_alderlake_goldencove",
+     "core_type": 64
+    }
+   ],
+   "06/bd": [
+    {
+     "architecture": "LNL_lunarlake_skymont",
+     "core_type": 32
+    },
+    {
+     "architecture": "LNL_lunarlake_lioncove",
+     "core_type": 64
+    }
+   ],
+   "06/be": [
+    {
+     "architecture": "ADL_alderlake_gracemont",
+     "core_type": 0
+    }
+   ],
+   "06/bf": [
+    {
+     "architecture": "ADL_alderlake_gracemont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ADL_alderlake_goldencove",
+     "core_type": 64
+    }
+   ],
+   "06/c5": [
+    {
+     "architecture": "ARL_arrowlake_skymont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ARL_arrowlake_crestmont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ARL_arrowlake_lioncove",
+     "core_type": 64
+    }
+   ],
+   "06/c6": [
+    {
+     "architecture": "ARL_arrowlake_skymont",
+     "core_type": 32
+    },
+    {
+     "architecture": "ARL_arrowlake_lioncove",
+     "core_type": 64
+    }
+   ],
+   "06/cc": [
+    {
+     "architecture": "PTL_pantherlake_darkmont",
+     "core_type": 32
+    },
+    {
+     "architecture": "PTL_pantherlake_cougarcove",
+     "core_type": 64
+    }
+   ],
+   "06/cf": [
+    {
+     "architecture": "EMR_emeraldrapids",
+     "core_type": 0
+    }
+   ],
+   "06/d5": [
+    {
+     "architecture": "PTL_pantherlake_darkmont",
+     "core_type": 32
+    },
+    {
+     "architecture": "PTL_pantherlake_cougarcove",
+     "core_type": 64
+    }
+   ],
+   "06/dd": [
+    {
+     "architecture": "CWF_clearwaterforest",
+     "core_type": 0
+    }
+   ],
+   "06/e5": [
+    {
+     "architecture": "PTL_pantherlake_darkmont",
+     "core_type": 32
+    },
+    {
+     "architecture": "PTL_pantherlake_cougarcove",
+     "core_type": 64
+    }
+   ],
+   "18/01": [
+    {
+     "architecture": "NVL_novalake_arcticwolf",
+     "core_type": 32
+    },
+    {
+     "architecture": "NVL_novalake_coyotecove",
+     "core_type": 64
+    }
+   ],
+   "18/03": [
+    {
+     "architecture": "NVL_novalake_arcticwolf",
+     "core_type": 32
+    },
+    {
+     "architecture": "NVL_novalake_coyotecove",
+     "core_type": 64
+    }
+   ]
+  }
+ },
+ "other_architectures": {
+  "arm64": {
+   "arm64/ampere/ampereone/core-imp-def.json": [
+    {
+     "BriefDescription": "Count scheduler stalls due to divide/sqrt Count scheduler stalls due to divide/sqrt",
+     "EventCode": "0xD405",
+     "EventName": "FSU_DIV_SQRT_STALL"
+    }
+   ],
+   "arm64/ampere/ampereonex/core-imp-def.json": [
+    {
+     "BriefDescription": "Count scheduler stalls due to divide/sqrt Count scheduler stalls due to divide/sqrt",
+     "EventCode": "0xD405",
+     "EventName": "FSU_DIV_SQRT_STALL"
+    }
+   ],
+   "arm64/arm/neoverse-n1/bus.json": [
+    {
+     "BriefDescription": "Counts memory transactions issued by the CPU to the external bus, including snoop requests and snoop responses. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS",
+     "EventName": "BUS_ACCESS"
+    },
+    {
+     "BriefDescription": "Counts memory read transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_RD",
+     "EventName": "BUS_ACCESS_RD"
+    },
+    {
+     "BriefDescription": "Counts memory write transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_WR",
+     "EventName": "BUS_ACCESS_WR"
+    }
+   ],
+   "arm64/arm/neoverse-n2-v2/bus.json": [
+    {
+     "BriefDescription": "Counts memory transactions issued by the CPU to the external bus, including snoop requests and snoop responses. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS",
+     "EventName": "BUS_ACCESS"
+    },
+    {
+     "BriefDescription": "Counts memory read transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_RD",
+     "EventName": "BUS_ACCESS_RD"
+    },
+    {
+     "BriefDescription": "Counts memory write transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_WR",
+     "EventName": "BUS_ACCESS_WR"
+    }
+   ],
+   "arm64/arm/neoverse-n3/bus.json": [
+    {
+     "BriefDescription": "Counts memory transactions issued by the CPU to the external bus, including snoop requests and snoop responses. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS",
+     "EventName": "BUS_ACCESS"
+    },
+    {
+     "BriefDescription": "Counts memory read transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_RD",
+     "EventName": "BUS_ACCESS_RD"
+    },
+    {
+     "BriefDescription": "Counts memory write transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_WR",
+     "EventName": "BUS_ACCESS_WR"
+    }
+   ],
+   "arm64/arm/neoverse-v1/bus.json": [
+    {
+     "BriefDescription": "Counts memory transactions issued by the CPU to the external bus, including snoop requests and snoop responses. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS",
+     "EventName": "BUS_ACCESS"
+    },
+    {
+     "BriefDescription": "Counts memory read transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_RD",
+     "EventName": "BUS_ACCESS_RD"
+    },
+    {
+     "BriefDescription": "Counts memory write transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_WR",
+     "EventName": "BUS_ACCESS_WR"
+    }
+   ],
+   "arm64/arm/neoverse-v3/bus.json": [
+    {
+     "BriefDescription": "Counts memory transactions issued by the CPU to the external bus, including snoop requests and snoop responses. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS",
+     "EventName": "BUS_ACCESS"
+    },
+    {
+     "BriefDescription": "Counts memory read transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_RD",
+     "EventName": "BUS_ACCESS_RD"
+    },
+    {
+     "BriefDescription": "Counts memory write transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_WR",
+     "EventName": "BUS_ACCESS_WR"
+    }
+   ],
+   "arm64/common-and-microarch.json": [
+    {
+     "BriefDescription": "Floating-point Operation speculatively executed, divide.",
+     "EventCode": "0x8020",
+     "EventName": "FP_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "Floating-point Operation speculatively executed, Advanced SIMD divide.",
+     "EventCode": "0x8021",
+     "EventName": "ASE_FP_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "Floating-point Operation speculatively executed, SVE divide.",
+     "EventCode": "0x8022",
+     "EventName": "SVE_FP_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "Floating-point Operation speculatively executed, Advanced SIMD or SVE divide.",
+     "EventCode": "0x8023",
+     "EventName": "ASE_SVE_FP_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "Integer Operation speculatively executed, divide.",
+     "EventCode": "0x8044",
+     "EventName": "INT_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "Integer Operation speculatively executed, 64-bit divide.",
+     "EventCode": "0x8045",
+     "EventName": "INT_DIV64_SPEC"
+    },
+    {
+     "BriefDescription": "Integer Operation speculatively executed, SVE divide.",
+     "EventCode": "0x8046",
+     "EventName": "SVE_INT_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "Integer Operation speculatively executed, SVE 64-bit divide.",
+     "EventCode": "0x8047",
+     "EventName": "SVE_INT_DIV64_SPEC"
+    }
+   ],
+   "arm64/fujitsu/monaka/fp_operation.json": [
+    {
+     "BriefDescription": "This event counts architecturally executed floating-point divide operation.",
+     "EventCode": "FP_DIV_SPEC",
+     "EventName": "FP_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "This event counts architecturally executed Advanced SIMD floating-point divide operation.",
+     "EventCode": "ASE_FP_DIV_SPEC",
+     "EventName": "ASE_FP_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "This event counts architecturally executed SVE floating-point divide operation.",
+     "EventCode": "SVE_FP_DIV_SPEC",
+     "EventName": "SVE_FP_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "This event counts architecturally executed Advanced SIMD or SVE floating-point divide operation.",
+     "EventCode": "ASE_SVE_FP_DIV_SPEC",
+     "EventName": "ASE_SVE_FP_DIV_SPEC"
+    }
+   ],
+   "arm64/fujitsu/monaka/spec_operation.json": [
+    {
+     "BriefDescription": "This event counts architecturally executed integer divide operation.",
+     "EventCode": "INT_DIV_SPEC",
+     "EventName": "INT_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "This event counts architecturally executed 64-bit integer divide operation.",
+     "EventCode": "INT_DIV64_SPEC",
+     "EventName": "INT_DIV64_SPEC"
+    }
+   ],
+   "arm64/fujitsu/monaka/sve.json": [
+    {
+     "BriefDescription": "This event counts architecturally executed SVE integer divide operation.",
+     "EventCode": "SVE_INT_DIV_SPEC",
+     "EventName": "SVE_INT_DIV_SPEC"
+    },
+    {
+     "BriefDescription": "This event counts architecturally executed SVE 64-bit integer divide operation.",
+     "EventCode": "SVE_INT_DIV64_SPEC",
+     "EventName": "SVE_INT_DIV64_SPEC"
+    }
+   ],
+   "arm64/hisilicon/hip08/metrics.json": [
+    {
+     "BriefDescription": "Divider L3 topdown metric Divider L3 topdown metric",
+     "EventCode": null,
+     "EventName": ""
+    }
+   ],
+   "arm64/nvidia/t410/bus.json": [
+    {
+     "BriefDescription": "This event counts the number of data-beat accesses between the CPU and the external bus. This count includes accesses due to read, write, and snoop. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS",
+     "EventName": "BUS_ACCESS"
+    },
+    {
+     "BriefDescription": "This event counts memory Read transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_RD",
+     "EventName": "BUS_ACCESS_RD"
+    },
+    {
+     "BriefDescription": "This event counts memory Write transactions seen on the external bus. Each beat of data is counted individually.",
+     "EventCode": "BUS_ACCESS_WR",
+     "EventName": "BUS_ACCESS_WR"
+    }
+   ],
+   "arm64/nvidia/t410/misc.json": [
+    {
+     "BriefDescription": "Outstanding tracker count, per cycle.\nThis event increments by the number of valid entries pertaining to this thread in the L2TQ, in each cycle.\nThis event can be used to calculate the occupancy of L2TQ by dividing this by the CPU_CYCLES event. The L2TQ queue tracks the outstanding Read, Write and Snoop transactions. The Read transaction and the Write transaction entries are attributable to PE, whereas the Snoop transactions are not always attributable to PE.",
+     "EventCode": "0x01cb",
+     "EventName": "L2_TQ_OUTSTANDING"
+    }
+   ]
+  },
+  "powerpc": {
+   "powerpc/power10/pipeline.json": [
+    {
+     "BriefDescription": "Cycles when a TLBIE/SLBIEG/SLBIAG command was held in a hottemp condition by the NCU Master. Multiply this count by 1000 to obtain the total number of cycles. This can be divided by PM_L2_TLBIE_SLBIE_SENT to obtain the average time a TLBIE/SLBIEG/SLBIAG command was held. Event count should be multiplied by 2 since the data is coming from a 2:1 clock domain and the data is time sliced across all 4 threads.",
+     "EventCode": "0x0B0000016880",
+     "EventName": "PM_L2_TLBIE_SLBIE_DELAY"
+    },
+    {
+     "BriefDescription": "Cycles when a TLBIE/SLBIEG/SLBIAG that targets this thread's LPAR was in flight while in a hottemp condition. Multiply this count by 1000 to obtain the total number of cycles. This can be divided by PM_L2_SNP_TLBIE_SLBIE_START to obtain the overall efficiency. Note: 'inflight' means SnpTLB has been sent to core(ie doesn't include when SnpTLB is in NCU waiting to be launched serially behind different SnpTLB). The NCU Snooper gets in a 'hottemp' delay window when it detects it is above its TLBIE/SLBIE threshold for process SnpTLBIE/SLBIE with this core. Event count should be multiplied by 2 since the data is coming from a 2:1 clock domain and the data is time sliced across all 4 threads.",
+     "EventCode": "0x0B0000026880",
+     "EventName": "PM_L2_SNP_TLBIE_SLBIE_DELAY"
+    }
+   ],
+   "powerpc/power8/marked.json": [
+    {
+     "BriefDescription": "Marked fixed point divide that can cause a synchronous interrupt",
+     "EventCode": "0x15156",
+     "EventName": "PM_SYNC_MRK_FX_DIVIDE"
+    }
+   ],
+   "powerpc/power8/metrics.json": [
+    {
+     "BriefDescription": "Percentage of L2 store misses per drained store.  A drained store may contain multiple individual stores if they target the same line",
+     "EventCode": null,
+     "EventName": ""
+    }
+   ],
+   "powerpc/power8/other.json": [
+    {
+     "BriefDescription": "DP vector versions of fdiv,fsqrt",
+     "EventCode": "0xa094",
+     "EventName": "PM_VSU0_DP_FSQRT_FDIV"
+    },
+    {
+     "BriefDescription": "four flops operation (fdiv,fsqrt) Scalar Instructions only!",
+     "EventCode": "0xa088",
+     "EventName": "PM_VSU0_FSQRT_FDIV"
+    },
+    {
+     "BriefDescription": "DP vector versions of fdiv,fsqrt",
+     "EventCode": "0xa096",
+     "EventName": "PM_VSU1_DP_FSQRT_FDIV"
+    },
+    {
+     "BriefDescription": "four flops operation (fdiv,fsqrt) Scalar Instructions only!",
+     "EventCode": "0xa08a",
+     "EventName": "PM_VSU1_FSQRT_FDIV"
+    }
+   ],
+   "powerpc/power9/marked.json": [
+    {
+     "BriefDescription": "The DARQ attempted to transmit a store into an LSAQ or SRQ entry but It was rejected. Divide by PM_DARQ_STORE_XMIT to get reject ratio",
+     "EventCode": "0x4405E",
+     "EventName": "PM_DARQ_STORE_REJECT"
+    }
+   ],
+   "powerpc/power9/pipeline.json": [
+    {
+     "BriefDescription": "vector versions of fdiv,fsqrt",
+     "EventCode": "0x3D058",
+     "EventName": "PM_VSU_DP_FSQRT_FDIV"
+    },
+    {
+     "BriefDescription": "Marked fixed point divide that can cause a synchronous interrupt",
+     "EventCode": "0x15156",
+     "EventName": "PM_SYNC_MRK_FX_DIVIDE"
+    },
+    {
+     "BriefDescription": "four flops operation (fdiv,fsqrt) Scalar Instructions only",
+     "EventCode": "0x4D04E",
+     "EventName": "PM_VSU_FSQRT_FDIV"
+    }
+   ]
+  },
+  "riscv": {
+   "riscv/andes/ax45/instructions.json": [
+    {
+     "BriefDescription": "Integer division/remainder instruction count",
+     "EventCode": "0x100",
+     "EventName": "int_div_rem_inst"
+    },
+    {
+     "BriefDescription": "Floating-point division or square-root instruction count",
+     "EventCode": "0x160",
+     "EventName": "float_div_sqrt_inst"
+    }
+   ],
+   "riscv/sifive/bullet-07/instruction.json": [
+    {
+     "BriefDescription": "Counts integer division instructions retired",
+     "EventCode": "0x40000",
+     "EventName": "INTEGER_DIVISION_RETIRED"
+    },
+    {
+     "BriefDescription": "Counts floating point divide or square root instructions retired",
+     "EventCode": "0x1000000",
+     "EventName": "FP_DIV_SQRT_RETIRED"
+    }
+   ],
+   "riscv/sifive/bullet-07/microarch.json": [
+    {
+     "BriefDescription": "Counts cycles with a multiply or divide interlock",
+     "EventCode": "0x20001",
+     "EventName": "INTEGER_MUL_DIV_INTERLOCK"
+    }
+   ],
+   "riscv/sifive/bullet-0d/instruction.json": [
+    {
+     "BriefDescription": "Counts integer division instructions retired",
+     "EventCode": "0x40000",
+     "EventName": "INTEGER_DIVISION_RETIRED"
+    },
+    {
+     "BriefDescription": "Counts floating point divide or square root instructions retired",
+     "EventCode": "0x1000000",
+     "EventName": "FP_DIV_SQRT_RETIRED"
+    }
+   ],
+   "riscv/sifive/bullet-0d/microarch.json": [
+    {
+     "BriefDescription": "Counts cycles with a multiply or divide interlock",
+     "EventCode": "0x20001",
+     "EventName": "INTEGER_MUL_DIV_INTERLOCK"
+    }
+   ],
+   "riscv/sifive/bullet/instruction.json": [
+    {
+     "BriefDescription": "Counts integer division instructions retired",
+     "EventCode": "0x40000",
+     "EventName": "INTEGER_DIVISION_RETIRED"
+    },
+    {
+     "BriefDescription": "Counts floating point divide or square root instructions retired",
+     "EventCode": "0x1000000",
+     "EventName": "FP_DIV_SQRT_RETIRED"
+    }
+   ],
+   "riscv/sifive/bullet/microarch.json": [
+    {
+     "BriefDescription": "Counts cycles with a multiply or divide interlock",
+     "EventCode": "0x20001",
+     "EventName": "INTEGER_MUL_DIV_INTERLOCK"
+    }
+   ],
+   "riscv/sifive/p550/instruction.json": [
+    {
+     "BriefDescription": "Counts integer division instructions retired",
+     "EventCode": "0x40000",
+     "EventName": "INTEGER_DIVISION_RETIRED"
+    },
+    {
+     "BriefDescription": "Counts floating point divide or square root instructions retired",
+     "EventCode": "0x1000000",
+     "EventName": "FP_DIV_SQRT_RETIRED"
+    }
+   ],
+   "riscv/sifive/p550/microarch.json": [
+    {
+     "BriefDescription": "Counts cycles with a multiply or divide interlock",
+     "EventCode": "0x20001",
+     "EventName": "INTEGER_MUL_DIV_INTERLOCK"
+    }
+   ],
+   "riscv/sifive/p650/instruction.json": [
+    {
+     "BriefDescription": "Counts integer division instructions retired",
+     "EventCode": "0x40000",
+     "EventName": "INTEGER_DIVISION_RETIRED"
+    },
+    {
+     "BriefDescription": "Counts floating point divide or square root instructions retired",
+     "EventCode": "0x1000000",
+     "EventName": "FP_DIV_SQRT_RETIRED"
+    }
+   ],
+   "riscv/sifive/p650/microarch.json": [
+    {
+     "BriefDescription": "Counts cycles with a multiply or divide interlock",
+     "EventCode": "0x20001",
+     "EventName": "INTEGER_MUL_DIV_INTERLOCK"
+    }
+   ]
+  },
+  "s390": {
+   "s390/cf_z16/pai_ext.json": [
+    {
+     "BriefDescription": "NNPA DIV function ending with CC=0",
+     "EventCode": "6148",
+     "EventName": "NNPA_DIV"
+    }
+   ],
+   "s390/cf_z17/pai_ext.json": [
+    {
+     "BriefDescription": "NNPA_DIV function NNPA-DIV function ending with CC=0",
+     "EventCode": "6148",
+     "EventName": "NNPA_DIV"
+    }
+   ]
+  }
+ },
+ "source": {
+  "amd_and_others": "https://github.com/torvalds/linux @ aebb7274476403040d582c61478df8f4a7bf9cd3, tools/perf/pmu-events/arch",
+  "fetched": "2026-11-16",
+  "intel": "https://github.com/intel/perfmon @ 8da58930a226ab3eac72f309bd0fb1d5abfc6245",
+  "why": "One snapshot of what each vendor publishes for \"which PMU event counts the integer divider\", so the generated table cannot drift from a source and a model cannot be given another architecture's word. Intel answers by family/model and, on hybrid parts, by core type. AMD answers 0xd3 EX_DIV_BUSY for every Zen generation it documents, keyed by family alone. arm64 publishes operation counts (INT_DIV_SPEC 0x8044) and no divider-busy cycle event in its architectural standard, and RISC-V publishes nothing beyond retired division instructions on two SiFive/Andes parts, so both are refusals rather than approximations."
+ }
+}

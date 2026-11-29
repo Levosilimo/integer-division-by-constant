@@ -1,0 +1,7 @@
+nb,control_add,1.00,ADD EAX, 0x600000
+nb,control_mov,0.25,MOV EAX, EDX
+nb,control_mov_add,0.56,MOV EAX, EDX; ADD EAX, 0x600000
+nb,q_xor_after,11.97,DIV ECX; ADD EAX, 0x600000; XOR EDX, EDX
+nb,q_xor_before,12.00,XOR EDX, EDX; DIV ECX; ADD EAX, 0x600000
+nb,r_xor_after,17.00,DIV ECX; MOV EAX, EDX; ADD EAX, 0x600000; XOR EDX, EDX
+nb,r_xor_before,17.00,XOR EDX, EDX; DIV ECX; MOV EAX, EDX; ADD EAX, 0x600000

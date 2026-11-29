@@ -1,0 +1,34 @@
+CHECKSUMS:
+2077765344
+2077765344
+RUN:
+dil3-base 131646
+dil3-patched 160999
+dil3-base 131988
+dil3-patched 161104
+dil3-base 131617
+dil3-patched 161269
+dil3-base 131564
+dil3-patched 161140
+dil3-base 131674
+dil3-patched 161406
+dil3-base 131572
+dil3-patched 161075
+dil3-base 131565
+dil3-patched 161310
+dil3-base 131929
+dil3-patched 161029
+dil3-base 131728
+dil3-patched 161149
+dil3-base 131795
+dil3-patched 163682
+dil3-base 351187
+dil3-patched 488592
+dil3-base 392959
+dil3-patched 481744
+dil3-base 392836
+dil3-patched 482298
+dil3-base 392837
+dil3-patched 376753
+dil3-base 131610
+dil3-patched 161395

@@ -1,0 +1,15 @@
+run_sha256,b172389c568dd7da3e9b83987f086be231de11b0fd579ac8d776b3561fe9f1ca
+run_path,run.sh
+arch,arm64
+elf,aarch64
+binary,busybox-Os
+binary_sha256,3679699f52dcc508f98380523c3c474a0d74de3b7a44bef17d1e66dd2ac036c7
+binary_bytes,2236984
+workload_sha256,cd4f987a6c22d44e3129ba27eac90e8cfc67793de04a4bcaa3a2081f09570df1
+analyse_sha256,92616ce52885ea76a6fd93e02d793b63c602856e59d13a8bca4471af6ce0c6e6
+valgrind,valgrind-3.19.0
+image,refbench-valgrind:3.19.0
+image_id,sha256:a765a4f72ed97c560e38757b1e6ea6512146fe60b74f1b69e80074d69f258a52
+started,20261113T141320Z
+processes,539
+division_executions,64589,immediate_executions,45859,immediate_share,71.0,distinct_sites_executed,19,of_sites,435,top5_share,95.5

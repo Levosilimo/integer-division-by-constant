@@ -1,0 +1,41 @@
+# Reproduces the vendor rows. Run with the A72-model build.
+# $ llvm-mca -mtriple=aarch64-linux-gnu -mcpu=cortex-a72 -iterations=1 a72-umulh-8x.s
+Total Cycles:      54
+Block RThroughput: 32.0
+# guide: 8 x 1/4 = 32
+# $ llvm-mca -mtriple=aarch64-linux-gnu -mcpu=cortex-a72 -iterations=1 a72-umull-8x.s
+Total Cycles:      39
+Block RThroughput: 16.0
+# guide: 8 x 1/2 = 16
+# Per-instruction RThroughput, which is the reproducible unit:
+#   A57 model (borrowed): umulh 1.00, umull 1.00  -- the two issue rates coincide
+#   A72 model (this):     umulh 4.00, umull 2.00  -- ARM: 1/4 and 1/2
+# The A57's issue rates coincide, which is why borrowing it gave the A72 one throughput for both. Its
+# latencies do not: 6 and 3 by dependent-chain measurement, see per-core.txt. So "the A57 model cannot
+# distinguish them" was true of throughput and false as written - it distinguishes them by three
+# cycles - and what the A72 model adds on this axis is a throughput split, not the first distinction.
+#
+# Latency ratios against silicon, both models on the same 6.00/4.00 measurement:
+#   A72 model  6 / 4 = 1.50   matches silicon
+#   A57 model  6 / 3 = 2.00   does not
+# The A57 lands on 2.00 because it prices umull at 3 rather than at silicon's 4; it is wrong about
+# both instructions and its ratio is wrong by 0.50 rather than by nothing.
+#   silicon, control-subtracted, same capture: latency 6.00/4.00 = 1.50,
+#   throughput 4.0005/1.7711 = 2.26, i.e. the model captures 2.00 of 2.26.
+#
+#   Superseded: this line read 3.3754/1.0939 = 3.09 until review 17 (finding F5). Both figures came from
+#   captures that are no longer current, and from the net basis, which the raw experiment retired - the
+#   add-chain control co-issues on the Cortex-A72, so subtracting it understated every throughput number
+#   (see docs/compiler-audit/a72-verified.md).
+# 46 non-test added lines across both patches: 13 TargetLowering.h + 8 SelectionDAG
+#   + 24 AArch64ISelLowering.cpp (the hook reads the schedule; comments excluded) + 1 ISelLowering.h
+# Re-measured 2026-11-28 on LLVM 24 (0373cbdfa), Pi 400, performance governor, taskset -c 2,
+#   21 interleaved repetitions per shape, median. Harness: wallclock/run.sh.
+#   shape                                      umulh      pre-shift   change
+#   8 divisions                               7.291 ms   5.470 ms    -25.0%
+#   8 divisions + 24 ALU                     12.530 ms  12.017 ms    -4.1%
+#   8 divisions + 32 ALU, 8 inputs            1.481 ms   1.485 ms    +0.3%
+#   8 divisions + 8 remainders + ALU          1.851 ms   1.196 ms    -35.4%
+#   8 divisions + 32 live accumulators        0.752 ms   0.735 ms     -2.3%
+#   8 divisions + 40 ALU                      1.854 ms   1.654 ms    -10.8%
+# The +22.5% this file used to report does not reproduce; see README.md

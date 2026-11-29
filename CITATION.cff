@@ -1,0 +1,90 @@
+cff-version: 1.2.0
+message: "If you use this bench or these captures, cite the repository. The paper that argues from them is submitted separately."
+title: "Integer division by a constant: the multiply instruction the cost model omits"
+abstract: >-
+  A measurement of four code sequences for unsigned integer division by a constant on the ARM
+  Cortex-A72, on a core where the high-half multiply costs 6 cycles and the widening multiply 4. At
+  an even divisor the same quotient is available from either instruction, so the choice changes the
+  cost of identical arithmetic. Neither GCC nor LLVM makes that choice: LLVM decides on whether
+  zero-extension from 32 to 64 bits is free, which on AArch64 it always is, and GCC prices both
+  multiply instructions from one table entry. The repository holds the instrument, the captures that
+  carry the hash of the code that produced them, and the compiler audit behind the claim, including a
+  patch whose choice is read from the core's own scheduling model rather than a list of CPU names.
+type: software
+authors:
+  - family-names: "Sylin"
+    given-names: "Lev"
+    affiliation: "Vistula University, Warsaw"
+  - family-names: "Sulialin"
+    given-names: "Dymytrii Tymofii"
+    affiliation: "Vistula University, Warsaw"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT
+identifiers:
+  - type: other
+    value: "Vistula University, Architecture of Computers (CII3SE003CI), Winter 2026/2027"
+    description: "Course context for the study this artifact accompanies"
+keywords:
+  - integer division
+  - strength reduction
+  - invariant multiplication
+  - instruction latency
+  - microarchitecture
+  - compiler cost model
+  - arm64
+  - cortex-a72
+references:
+  - type: conference-paper
+    title: "Division by Invariant Integers using Multiplication"
+    authors:
+      - family-names: "Granlund"
+        given-names: "Torbjorn"
+      - family-names: "Montgomery"
+        given-names: "Peter L."
+    year: 1994
+    doi: "10.1145/178243.178249"
+    conference:
+      name: "ACM SIGPLAN 1994 Conference on Programming Language Design and Implementation"
+    start: 61
+    end: 72
+  - type: article
+    title: "Optimization of 32-bit Unsigned Division by Constants on 64-bit Targets"
+    authors:
+      - family-names: "Mitsunari"
+        given-names: "Shigeo"
+      - family-names: "Hoshino"
+        given-names: "Takashi"
+    year: 2026
+    doi: "10.48550/arXiv.2604.07902"
+  - type: article
+    title: "Efficient Algorithms for Integer Division by Constants Using Multiplication"
+    authors:
+      - family-names: "Cavagnino"
+        given-names: "D."
+      - family-names: "Werbrouck"
+        given-names: "A. E."
+    year: 2008
+    journal: "The Computer Journal"
+    volume: 51
+    issue: 4
+    start: 470
+    end: 480
+    doi: "10.1093/comjnl/bxm082"
+  - type: manual
+    title: "Cortex-A72 Software Optimization Guide"
+    authors:
+      - name: "Arm Limited"
+    year: 2015
+    number: "UAN 0016A"
+  - type: conference-paper
+    title: "N-Bit Unsigned Division via N-Bit Multiply-Add"
+    authors:
+      - family-names: "Robison"
+        given-names: "Arch D."
+    year: 2005
+    doi: "10.1109/ARITH.2005.31"
+    conference:
+      name: "17th IEEE Symposium on Computer Arithmetic (ARITH'05)"
+    start: 131
+    end: 139
